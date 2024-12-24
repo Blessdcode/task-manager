@@ -19,13 +19,13 @@ const sendEmail = async (
   link
 ) => {
   const transporter = nodeMailer.createTransport({
-    service: "Outlook365",
-    host: "smtp.office365.com",
-    port: 587,
+    service: "gmail",
+    // host: "smtp.office365.com",
+    // port: 587,
     secure: false,
     auth: {
-      user: process.env.USER_EMAIL,
-      pass: process.env.EMAIL_PASS,
+      user: process.env.USER_EMAIL, //Your Outlook email
+      pass: process.env.EMAIL_PASS, //Your Outlook password
     },
   });
 
