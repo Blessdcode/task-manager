@@ -80,8 +80,9 @@ export const loginUser = asyncHandler(async (req, res, next) => {
   }
 
   const isMatch = await bcrypt.compare(password, userExists.password);
+
   if (!isMatch) {
-    return next(new ErrorResponse("Invalid credentials", 400));
+    return next(new ErrorResponse("Incorrect password", 400));
   }
 
   // generate token with user id
@@ -186,7 +187,7 @@ export const verifyEmail = asyncHandler(async (req, res, next) => {
   const send_to = user.email;
   const reply_to = "noreply@gmail.com";
   const template = "emailVerification";
-  const send_from = process.env.USER_EMAIL;
+  const send_from = "TO-DO";
   const name = user.name;
   const url = verificationLink;
 
@@ -219,7 +220,8 @@ export const verifyUser = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Invalid or expired token", 400));
   }
 
-  const user = await user.findById(userToken.userId);
+  const user = await User.findById(userToken.userId);
+  console.log(user, "Users");
 
   if (user.isVerified) {
     return next(new ErrorResponse("Email already verified", 400));
@@ -229,4 +231,46 @@ export const verifyUser = asyncHandler(async (req, res, next) => {
   await user.save();
 
   res.status(200).json({ message: "Email verified successfully!" });
+});
+
+export const updatePassword = asyncHandler(async (req, res, next) => {
+  const user = await User.findById(req.user._id);
+
+  if (!user) {
+    return next(new ErrorResponse("No user found!", 400));
+  }
+
+  const { currentPassword, newPassword } = req.body;
+
+  if (!currentPassword || !newPassword) {
+    return next(new ErrorResponse("Please provide all fields", 400));
+  }
+
+  if (newPassword.length < 6) {
+    return next(
+      new ErrorResponse("Password must be at least 6 characters", 400)
+    );
+  }
+
+  const isMatch = await bcrypt.compare(currentPassword, user.password);
+
+  if (!isMatch) {
+    return next(new ErrorResponse("Invalid credentials", 400));
+  }
+  if (currentPassword == newPassword) {
+    return next(
+      new ErrorResponse(
+        "New password cannot be the same with old password",
+        400
+      )
+    );
+  }
+
+  if (isMatch) {
+    user.password = newPassword;
+    await user.save();
+    res.status(200).json({ message: "Password updated successfully!" });
+  } else {
+    return next(new ErrorResponse("Invalid credentials", 400));
+  }
 });

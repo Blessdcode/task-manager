@@ -7,6 +7,7 @@ import {
   userLoginStatus,
   verifyEmail,
   verifyUser,
+  updatePassword,
 } from "../controllers/auth/userController.js";
 import { protect } from "../middleware/authMiddleware.js";
 
@@ -19,6 +20,8 @@ router.get("/user", protect, getUser);
 router.get("/login-status", protect, userLoginStatus);
 
 router.post("/verify-email", protect, verifyEmail);
-router.get("/verify-user/:token", verifyUser);
+router.post("/verify-user/:verificationToken", verifyUser);
+
+router.patch("/update-password", protect, updatePassword);
 
 export default router;
