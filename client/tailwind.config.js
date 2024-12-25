@@ -1,0 +1,33 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        transparent: "transparent",
+        gold: "#EBA352",
+        whiteSmoke: "#F5F8FF",
+        green: "#05A301",
+        primaryLight: "#104734cc",
+        pink: "#FF6767",
+        blue: "#0225FF",
+        lightGray: "#747474",
+        darkGray: "#A1A3AB",
+      },
+      fontFamily: {
+        serif: ["Inter", "system-ui"],
+        poppins: ["Poppins", "system-ui"],
+      },
+      animation: {
+        slide: "slide 10s linear infinite forwards", // 10s duration for smooth scrolling
+      },
+      keyframes: {
+        slide: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-600px)" },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
