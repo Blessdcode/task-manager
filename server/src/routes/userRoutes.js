@@ -8,20 +8,37 @@ import {
   verifyEmail,
   verifyUser,
   updatePassword,
+  updateUser,
 } from "../controllers/auth/userController.js";
-import { protect } from "../middleware/authMiddleware.js";
+import {
+  deleteUser,
+  getAllUsers,
+} from "../controllers/auth/adminControllers.js";
+
+import {
+  protect,
+  adminMiddleware,
+  creatorMiddleware,
+} from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);
 router.post("/logout", logoutUser);
-router.get("/user", protect, getUser);
+router.get("/get-user", protect, getUser);
 router.get("/login-status", protect, userLoginStatus);
 
 router.post("/verify-email", protect, verifyEmail);
 router.post("/verify-user/:verificationToken", verifyUser);
 
 router.patch("/update-password", protect, updatePassword);
+router.put("/update-user", protect, updateUser);
+
+// Admin routes
+router.delete("/delete-user/:id", protect, adminMiddleware, deleteUser);
+router.get("/get-all-users", protect, creatorMiddleware, getAllUsers);
+
+
 
 export default router;

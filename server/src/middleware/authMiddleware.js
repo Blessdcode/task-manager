@@ -25,3 +25,23 @@ export const protect = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Not authorized, token failed! ", 401));
   }
 });
+
+export const adminMiddleware = asyncHandler(async (req, res, next) => {
+  if (req.user && req.user.role === "admin") {
+    next();
+    return;
+  }
+  return next(new ErrorResponse("Not authorized as an admin", 401));
+});
+
+export const creatorMiddleware = asyncHandler(async (req, res, next) => {
+  if (
+    (req.user && req.user.role === "creator") ||
+    (req.user && req.user.role === "admin")
+  ) {
+    next();
+    return;
+  }
+
+  return next(new ErrorResponse("Only creators can do this", 401));
+});

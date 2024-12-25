@@ -8,6 +8,7 @@ import generateToken from "../../helpers/generateToken.js";
 import bcrypt from "bcryptjs";
 import Token from "../../model/token.js";
 import sendEmail from "../../helpers/sendEmail.js";
+import { error } from "node:console";
 
 // register users
 export const registerUser = asyncHandler(async (req, res, next) => {
@@ -272,5 +273,30 @@ export const updatePassword = asyncHandler(async (req, res, next) => {
     res.status(200).json({ message: "Password updated successfully!" });
   } else {
     return next(new ErrorResponse("Invalid credentials", 400));
+  }
+});
+
+export const updateUser = asyncHandler(async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return next(new ErrorResponse("No user found!", 400));
+    }
+
+    const { name, email, bio } = req.body;
+
+    if (!name || !email || !bio) {
+      return next(new ErrorResponse("Please provide all fields"), 400);
+    }
+
+    user.name = name;
+    user.email = email;
+    user.bio = bio;
+    await user.save();
+    res.status(200).json(user);
+  } catch (error) {
+    console.log(error.message, "Error updating user");
+    return next(new ErrorResponse("Invalid user data", 400));
   }
 });
