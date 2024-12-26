@@ -39,6 +39,4 @@ router.put("/update-user", protect, updateUser);
 router.delete("/delete-user/:id", protect, adminMiddleware, deleteUser);
 router.get("/get-all-users", protect, creatorMiddleware, getAllUsers);
 
-
-
 export default router;

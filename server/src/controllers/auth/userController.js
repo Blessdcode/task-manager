@@ -12,9 +12,9 @@ import { error } from "node:console";
 
 // register users
 export const registerUser = asyncHandler(async (req, res, next) => {
-  const { name, email, password } = req.body;
+  const { name, username, email, password } = req.body;
 
-  if (!name || !email || !password) {
+  if (!name || !username || !email || !password) {
     return next(new ErrorResponse("Please provide all fields", 400));
   }
 
@@ -32,6 +32,7 @@ export const registerUser = asyncHandler(async (req, res, next) => {
 
   const user = await User.create({
     name,
+    username,
     email,
     password,
   });
@@ -46,7 +47,7 @@ export const registerUser = asyncHandler(async (req, res, next) => {
   });
 
   if (user) {
-    const { _id, name, email, role, photo, bio, isVerified } = user;
+    const { _id, name, username, email, role, photo, bio, isVerified } = user;
     res.status(201).json({
       _id,
       name,
@@ -90,7 +91,8 @@ export const loginUser = asyncHandler(async (req, res, next) => {
   const token = generateToken(userExists._id);
 
   if (userExists && isMatch) {
-    const { _id, name, email, role, photo, bio, isVerified } = userExists;
+    const { _id, name, username, email, role, photo, bio, isVerified } =
+      userExists;
 
     res.cookie("token", token, {
       path: "/",
@@ -103,6 +105,7 @@ export const loginUser = asyncHandler(async (req, res, next) => {
     res.status(200).json({
       _id,
       name,
+      username,
       email,
       role,
       photo,
@@ -284,14 +287,15 @@ export const updateUser = asyncHandler(async (req, res, next) => {
       return next(new ErrorResponse("No user found!", 400));
     }
 
-    const { name, email, bio } = req.body;
+    const { name, email, bio, username } = req.body;
 
-    if (!name || !email || !bio) {
+    if (!name || !username || !email || !bio) {
       return next(new ErrorResponse("Please provide all fields"), 400);
     }
 
     user.name = name;
     user.email = email;
+    user.username = username;
     user.bio = bio;
     await user.save();
     res.status(200).json(user);

@@ -1,9 +1,14 @@
-import styles from "./styles";
+import { Outlet } from "react-router-dom";
+
+// import styles from "./styles";
 
 const App = () => {
   return (
-    <div className={`${styles.boxWidth}`}>
-      <h1>Hello world</h1>
+    <div className="">
+      {/* <h1>
+        To <span className=" text-pink">Do</span>
+      </h1> */}
+      <Outlet/>
     </div>
   );
 };

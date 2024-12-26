@@ -13,10 +13,19 @@ const port = process.env.PORT || 8080;
 
 const app = express();
 
-app.use(cors());
+const corsOptions = {
+  origin: "http://localhost:5173", // Frontend origin
+  credentials: true, // Allow credentials (cookies, authorization headers)
+};
+
+
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
+
+
+
 
 const routeFiles = fs.readdirSync("./src/routes");
 
