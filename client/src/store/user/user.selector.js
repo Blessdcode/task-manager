@@ -1,1 +1,1 @@
-export const selectCurrent = (state) =>state.user.currentUser
+export const selectCurrent = (state) => state.user.currentUser;

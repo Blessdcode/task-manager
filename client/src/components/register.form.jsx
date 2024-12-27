@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { FaUser, FaEnvelope, FaLock, FaCheck } from "react-icons/fa";
-import { toast } from "react-toastify";
+import {toast} from "react-toastify"
 
 import { currentUser } from "../store/user/user.action";
 import FormInput from "./form.input";
@@ -79,7 +79,6 @@ const RegisterForm = () => {
       console.log("User registered successfully", response.data);
       setErrorMessage(null);
       navigate("/login");
-      localStorage.setItem("user", JSON.stringify(response.data));
     } catch (error) {
       setErrorMessage(error.response?.data?.message || "Registration failed");
     }
