@@ -1,8 +1,8 @@
 import { createBrowserRouter } from "react-router-dom";
 // import { lazy, Suspense } from 'react'
 import App from "../App";
-import LoginForm from "../components/login.form";
-import RegisterForm from "../components/register.form";
+import RegisterForm from "@/components/register.form";
+import LoginForm from "@/components/login.form";
 
 const router = createBrowserRouter([
   {

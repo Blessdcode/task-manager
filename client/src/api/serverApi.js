@@ -1,4 +1,4 @@
-const ServerApi = {
+export const ServerApi = {
   register: {
     url: "/api/v1/register",
     method: "POST",
@@ -17,4 +17,4 @@ const ServerApi = {
   },
 };
 
-export default ServerApi;
+// export default ServerApi;

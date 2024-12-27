@@ -14,60 +14,60 @@ import {
 } from "./user.types";
 
 export const currentUser = (userId) => ({
-  types: SET_CURRENT_USER,
+  type: SET_CURRENT_USER,
   payload: userId,
 });
 
 export const registerUser = (user) => ({
-  types: SET_REGISTER_USER,
+  type: SET_REGISTER_USER,
   payload: user,
 });
 
 export const loginUser = (user) => ({
-  types: SET_LOGIN_USER,
+  type: SET_LOGIN_USER,
   payload: user,
 });
 
 export const logoutUser = () => ({
-  types: SET_LOGOUT_USER,
+  type: SET_LOGOUT_USER,
 });
 
 export const getUser = (userId) => ({
-  types: SET_GET_USER,
+  type: SET_GET_USER,
   payload: userId,
 });
 
 export const getAllUser = (user) => ({
-  types: SET_GET_ALL_USER,
+  type: SET_GET_ALL_USER,
   payload: user,
 });
 
 export const loginStatus = (status) => ({
-  types: SET_LOGIN_STATUS,
+  type: SET_LOGIN_STATUS,
   payload: status,
 });
 
 export const deleteUser = (userId) => ({
-  types: SET_DELETE_USER,
+  type: SET_DELETE_USER,
   payload: userId,
 });
 
 export const updatePassword = (userId) => ({
-  types: SET_UPDATE_PASSWORD,
+  type: SET_UPDATE_PASSWORD,
   payload: userId,
 });
 
 export const updateUser = (userId) => ({
-  types: SET_UPDATE_USER,
+  type: SET_UPDATE_USER,
   payload: userId,
 });
 
 export const verifyUser = (user) => ({
-  types: SET_VERIFY_USER,
+  type: SET_VERIFY_USER,
   payload: user,
 });
 
 export const verifyEmail = (userId) => ({
-  types: SET_VERIFY_EMAIL_USER,
-    payload: userId,
+  type: SET_VERIFY_EMAIL_USER,
+  payload: userId,
 });

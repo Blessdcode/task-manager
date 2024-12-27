@@ -1,11 +1,15 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { FaUser, FaEnvelope, FaLock, FaCheck } from "react-icons/fa";
+import { toast } from "react-toastify";
 
-import { FaUser, FaUserCheck } from "../utils/icons";
-import { FaUserPen } from "react-icons/fa6";
+import { currentUser } from "../store/user/user.action";
 import FormInput from "./form.input";
 import styles from "../styles";
 import { signBg, bg } from "../assets/index";
+import { axiosInstance } from "@/lib/axios";
+import { ServerApi } from "@/api/serverApi";
 
 const initialFormData = {
   name: "",
@@ -13,29 +17,77 @@ const initialFormData = {
   email: "",
   password: "",
   confirmPassword: "",
+  termsAccepted: false,
 };
+
 const RegisterForm = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [formData, setFormData] = useState(initialFormData);
-  const { name, username, email, password, confirmPassword } = formData;
+  const [errorMessage, setErrorMessage] = useState(null);
+  const { name, username, email, password, confirmPassword, termsAccepted } =
+    formData;
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
-  const HandelLogin = () => {
+  const handleLogin = () => {
     navigate("/login");
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(formData, "Form Data");
-    setFormData(initialFormData);
+  const validateForm = () => {
+    if (!name || !username || !email || !password || !confirmPassword) {
+      return "All fields are required.";
+    }
+    if (password !== confirmPassword) {
+      return "Passwords do not match.";
+    }
+    if (password.length < 6) {
+      return "Password must be at least 6 characters.";
+    }
+    if (!termsAccepted) {
+      return "You must agree to the terms and conditions.";
+    }
+    return null;
   };
+
+  // Handle form submission
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const validationError = validateForm();
+    if (validationError) {
+      setErrorMessage(validationError);
+      return;
+    }
+
+    try {
+      const response = await axiosInstance.post(ServerApi.register.url, {
+        name,
+        username,
+        email,
+        password,
+      });
+      toast("User registered successfully");
+      setFormData(initialFormData);
+      dispatch(currentUser(response.data));
+      console.log("User registered successfully", response.data);
+      setErrorMessage(null);
+      navigate("/login");
+      localStorage.setItem("user", JSON.stringify(response.data));
+    } catch (error) {
+      setErrorMessage(error.response?.data?.message || "Registration failed");
+    }
+  };
+
   return (
     <div className="relative overflow-hidden">
-      <div className="w-full h-full  absolute -z-20 bg-cover bg-center">
+      <div className="w-full h-full absolute -z-20 bg-cover bg-center">
         <img src={bg} alt="" className="w-full h-full bg-cover bg-center" />
       </div>
       <div
@@ -46,65 +98,74 @@ const RegisterForm = () => {
         <div className="w-full h-full md:w-[500px] p-5">
           <h2 className={`${styles.heading3}`}>Sign Up</h2>
           <form onSubmit={handleSubmit}>
-            
             <FormInput
-              icon={FaUserPen}
+              icon={FaUser}
               name="name"
               placeholder="Enter Fullname"
-              value={formData.name}
+              value={name}
               onChange={handleChange}
               required
             />
             <FormInput
-              icon={FaUserCheck}
+              icon={FaUser}
               name="username"
               placeholder="Enter Username"
-              value={formData.username}
+              value={username}
               onChange={handleChange}
               required
             />
             <FormInput
-
-              icon={FaUserCheck}
+              icon={FaEnvelope}
               name="email"
               type="email"
               placeholder="Enter email"
-              value={formData.email}
+              value={email}
               onChange={handleChange}
               required
             />
             <FormInput
-
-              icon={FaUserCheck}
+              icon={FaLock}
               name="password"
               type="password"
               placeholder="Enter password"
-              value={formData.password}
+              value={password}
               onChange={handleChange}
               required
             />
             <FormInput
-              icon={FaUserCheck}
+              icon={FaCheck}
               name="confirmPassword"
               type="password"
-              placeholder="Enter Confirm password"
-              value={formData.confirmPassword}
+              placeholder="Confirm password"
+              value={confirmPassword}
               onChange={handleChange}
               required
             />
-            <input type="checkbox" name="terms" id="terms" required className="mr-1"/>
-            <label htmlFor="terms">I agree to all terms</label> <br />
+            <div className="flex items-center my-2">
+              <input
+                type="checkbox"
+                name="termsAccepted"
+                id="terms"
+                checked={termsAccepted}
+                onChange={handleChange}
+                className="mr-2"
+              />
+              <label htmlFor="terms">I agree to all terms</label>
+            </div>
             <button
               type="submit"
               className=" py-2 px-4 bg-pink text-white font-semibold rounded-md  transition my-4">
               Register
             </button>
+            {errorMessage && (
+              <div className="text-red-600 text-sm">{errorMessage}</div>
+            )}
           </form>
           <div className="text-dark my-2">
             Have an account?
             <span
               className="ml-3 text-primary font-semibold cursor-pointer text-blue"
-              onClick={HandelLogin}>
+              onClick={handleLogin}>
               Login here
             </span>
           </div>

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { axiosInstance } from "@/lib/axios";
+import { ServerApi } from "@/api/serverApi";
 
-import { FaUser, FaUserCheck } from "../utils/icons";
-import { FaUserPen } from "react-icons/fa6";
 import FormInput from "./form.input";
 import styles from "../styles";
 import { loginBg, bg } from "../assets/index";
@@ -16,6 +16,7 @@ const LoginForm = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState(initialFormData);
   const { email, password } = formData;
+  const [errorMessage, setErrorMessage] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -26,10 +27,21 @@ const LoginForm = () => {
     navigate("/register");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(formData, "Form Data");
-    setFormData(initialFormData);
+    try {
+      const response = await axiosInstance.post(ServerApi.login.url, {
+        email,
+        password,
+      });
+      setFormData(initialFormData);
+      console.log("User registered successfully", response.data);
+      setErrorMessage(null);
+      navigate("/");
+    } catch (error) {
+      setErrorMessage(error.response?.data?.message);
+      console.log(error);
+    }
   };
   return (
     <div className="relative overflow-hidden">
@@ -60,12 +72,15 @@ const LoginForm = () => {
               onChange={handleChange}
               required
             />
-
+            <p>Forget Password</p>
             <button
               type="submit"
               className=" py-2 px-4 bg-pink text-white font-semibold rounded-md  transition my-4">
               Login
             </button>
+            {errorMessage && (
+              <div className="text-red-600 text-sm">{errorMessage}</div>
+            )}
           </form>
           <div className="text-dark my-2">
             Don&apos;t have an account?

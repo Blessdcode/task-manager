@@ -26,7 +26,7 @@ const FormInput = ({
         onChange={onChange}
         placeholder={placeholder}
         required={required}
-        className="px-4 py-2 border bg-white border-[#565454] rounded-md shadow-sm focus:outline-none focus:ring-[#565454] focus:border-[#565454] capitalize my-4"
+        className="px-4 py-2 border bg-white border-[#565454] rounded-md shadow-sm focus:outline-none focus:ring-[#565454] focus:border-[#565454]  my-4"
         {...props}
       />
     </div>

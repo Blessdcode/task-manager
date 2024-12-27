@@ -18,14 +18,11 @@ const corsOptions = {
   credentials: true, // Allow credentials (cookies, authorization headers)
 };
 
-
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
-
-
-
+app.use(errorHandler);
 
 const routeFiles = fs.readdirSync("./src/routes");
 
