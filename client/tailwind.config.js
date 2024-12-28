@@ -8,14 +8,15 @@ export default {
         gold: "#EBA352",
         whiteSmoke: "#F5F8FF",
         green: "#05A301",
-        primaryLight: "#104734cc",
+        cta: "#F24E1E",
         pink: "#FF6767",
+        pinkDark: "#ff9e9e",
         blue: "#0225FF",
         lightGray: "#747474",
         darkGray: "#A1A3AB",
       },
       fontFamily: {
-        serif: ["Inter", "system-ui"],
+        sans: ["Inter", "sans-serif"],
         poppins: ["Poppins", "system-ui"],
       },
       animation: {

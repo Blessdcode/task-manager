@@ -1,0 +1,100 @@
+import { useState } from "react";
+import {
+  IoCalendarClearOutline,
+  IoIosNotificationsOutline,
+  FaSearch,
+} from "@/utils/icons";
+import { newDate, newDay } from "@/utils/date.moment";
+import styles from "../styles";
+
+const Navigation = () => {
+  const [searchInput, setSearchInput] = useState("");
+
+  const handleSearch = () => {
+    console.log("Search input:", searchInput);
+    localStorage.setItem("searchInput", JSON.stringify(searchInput));
+  };
+
+  return (
+    <div className="bg-white shadow-md flex flex-col md:flex-row pb-4 items-center gap-2">
+      {/* Desktop Navigation */}
+      <div
+        className={`${styles.boxWidth} md:flex items-center justify-between gap-6 hidden`}>
+        <h1 className={`${styles.heading1}`}>
+          <span className="text-pink">Dash</span>board
+        </h1>
+        <div className="flex flex-1">
+          <div className="flex-[1.5] border shadow-md rounded-tl-lg rounded-bl-lg flex items-center gap-2 p-2">
+            <input
+              type="text"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              className="w-full outline-none"
+              placeholder="Search task here..."
+            />
+          </div>
+          <button
+            onClick={handleSearch}
+            className="bg-pink text-white shadow-md rounded-tr-lg rounded-br-lg p-3">
+            <FaSearch size={22} />
+          </button>
+        </div>
+        <div className="flex items-center gap-2">
+          <IoIosNotificationsOutline
+            size={32}
+            aria-label="Notifications"
+            className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+          />
+          <IoCalendarClearOutline
+            size={32}
+            aria-label="Calendar"
+            className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+          />
+        </div>
+        <div className="flex items-center flex-col">
+          <div className="font-bold">{newDay}</div>
+          <div className="ml-3">{newDate}</div>
+        </div>
+      </div>
+
+      {/* Mobile Navigation */}
+      <div className="md:hidden flex flex-col items-start justify-start w-full pt-3 px-3 gap-4">
+        <div className={`${styles.flexBetween} w-full`}>
+          <h1 className={`${styles.heading1}`}>
+            <span className="text-pink">Dash</span>board
+          </h1>
+          <div className="flex items-center gap-2">
+            <IoIosNotificationsOutline
+              size={26}
+              aria-label="Notifications"
+              className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+            />
+            <IoCalendarClearOutline
+              size={26}
+              aria-label="Calendar"
+              className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+            />
+          </div>
+        </div>
+        <div className="flex w-full">
+          <div className="flex-[1.5] border shadow-md rounded-tl-lg rounded-bl-lg flex items-center gap-2 p-2">
+            <input
+              type="text"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              className="w-full outline-none"
+              placeholder="Search task here..."
+            />
+          </div>
+          <button
+            onClick={handleSearch}
+            className="bg-pink text-white shadow-md rounded-tr-lg rounded-br-lg p-3">
+            <FaSearch size={16} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Navigation;

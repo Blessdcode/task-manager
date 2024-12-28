@@ -2,12 +2,10 @@ const styles = {
   boxWidth: "xl:max-w-[1280px] w-full m-auto mt-6 md:mt-12 ",
 
   heading1:
-    "font-semibold sm:text-[94px] text-[38px]  sm:leading-[100.8px] leading-[41.8px] w-full capitalize font-serif",
+    "font-semibold sm:text-[2rem] text-[1.5rem]  sm:leading-[3rem] leading-[2rem]  capitalize font-sans",
   heading2:
-    "font-semibold sm:text-[64px] text-[28px]  sm:leading-[76.8px] leading-[31.8px] w-full capitalize font-serif ",
-  heading3:
-    "font-semibold sm:text-[32px] text-[18px]  sm:leading-[46.8px] leading-[21.8px] w-full capitalize",
-  paragraph: " font-normal  text-[14px] leading-[30.8px]",
+    "font-semibold sm:text-[1.5rem] text-[1rem]  sm:leading-[2.5rem] leading-[2rem]  capitalize font-sans ",
+  paragraph: "text-base  font-sans",
 
   flexCenter: "flex justify-center items-center",
   flexStart: "flex justify-center items-start",

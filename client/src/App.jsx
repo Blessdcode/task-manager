@@ -8,6 +8,8 @@ import "react-toastify/dist/ReactToastify.css";
 import { axiosInstance } from "./lib/axios";
 import { ServerApi } from "./api/serverApi";
 import { currentUser, loginStatus } from "./store/user/user.action";
+import Navigation from "./components/navigation";
+
 
 const App = () => {
   const dispatch = useDispatch();
@@ -35,6 +37,7 @@ const App = () => {
       {/* <h1>
         To <span className=" text-pink">Do</span>
       </h1> */}
+      <Navigation/>
       <Outlet />
       <ToastContainer />
     </div>
