@@ -5,3 +5,7 @@
 body{
   font-family: "Montserrat", serif;
 }
+
+.active{
+  color: #FF6767;
+  background-color: #fff}

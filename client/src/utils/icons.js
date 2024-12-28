@@ -8,7 +8,7 @@ import {
   FaSignOutAlt,
   FaBars,
 } from "react-icons/fa";
-import { IoMdLock } from "react-icons/io";
+import { IoMdLock, IoMdLogOut } from "react-icons/io";
 import { FaUserPen } from "react-icons/fa6";
 import {
   IoCalendarClearOutline,
@@ -38,4 +38,5 @@ export {
   IoSettingsSharp,
   BiTask,
   MdOutlinePriorityHigh,
+  IoMdLogOut,
 };

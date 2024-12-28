@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { FaUser, FaEnvelope, FaLock, FaCheck } from "react-icons/fa";
 import {toast} from "react-toastify"
+import { motion } from "framer-motion";
 
 import { currentUser } from "../store/user/user.action";
 import FormInput from "./form.input";
@@ -89,7 +90,11 @@ const RegisterForm = () => {
       <div className="w-full h-full absolute -z-20 bg-cover bg-center">
         <img src={bg} alt="" className="w-full h-full bg-cover bg-center" />
       </div>
-      <div
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 2 }}
         className={`${styles.boxWidth} flex items-center justify-between md:flex-row flex-col p-2`}>
         <div className="h-[450px] md:h-[850px]">
           <img src={signBg} alt="bg" className="h-full" />
@@ -169,7 +174,7 @@ const RegisterForm = () => {
             </span>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

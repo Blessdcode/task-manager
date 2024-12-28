@@ -9,6 +9,7 @@ import { axiosInstance } from "./lib/axios";
 import { ServerApi } from "./api/serverApi";
 import { currentUser, loginStatus } from "./store/user/user.action";
 import Navigation from "./components/navigation";
+import Home from "./pages/home";
 
 
 const App = () => {
@@ -34,10 +35,9 @@ const App = () => {
 
   return (
     <div className="">
-      {/* <h1>
-        To <span className=" text-pink">Do</span>
-      </h1> */}
-      <Navigation/>
+      
+      <Navigation />
+      {/* <Home/> */}
       <Outlet />
       <ToastContainer />
     </div>

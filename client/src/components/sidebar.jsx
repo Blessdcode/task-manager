@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { NavLink } from "react-router-dom";
+import { useGetUserLocal } from "../hooks/getUsersLocal";
+
 import {
   MdDashboard,
   FaTasks,
@@ -7,58 +10,84 @@ import {
   FaBars,
   IoCloseSharp,
   MdOutlinePriorityHigh,
+  IoMdLogOut,
 } from "../utils/icons";
 
-// import { loginBg } from "@/assets";
+import { spider } from "@/assets";
 
 import styles from "../styles";
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const users = useGetUserLocal()
 
   const toggleSidebar = () => {
-    setIsOpen(!isOpen);
+    setIsOpen(true);
   };
+  const closeSidebar = () => {
+    setIsOpen(false)
+  }
+
+  console.log("user", users)
 
   return (
-    <div className="relative">
+    <div className="relative z-10">
       <div className="bg-black p-3 text-white h-full hidden md:block relative">
-        <div className="w-28 h-28 bg-white rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+        <div className="w-28 h-28 bg-white rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 ">
           <img
-            src={`https://avatars.githubusercontent.com/u/113176355?v=4`}
+            src={spider}
             alt="profile-image"
             className="w-full h-full bg-cover object-cover rounded-full"
           />
         </div>
 
         <div className="mt-20 space-y-6">
-          <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+          <NavLink
+            to="/dashboard"
+            className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer active:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
             <MdDashboard size={20} />
             <span className={`transition-all duration-300 ${styles.heading2} `}>
               Dashboard
             </span>
-          </div>
-          <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+          </NavLink>
+          <NavLink
+            to="/vital-tasks"
+            className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
             <MdOutlinePriorityHigh size={20} />
             <span className={`transition-all duration-300 ${styles.heading2} `}>
               Vital Task
             </span>
-          </div>
-          <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+          </NavLink>
+          <NavLink
+            to="/my-task"
+            className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
             <BiTask size={20} />
             <span className={`transition-all duration-300 ${styles.heading2} `}>
               My Task
             </span>
-          </div>
-          <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+          </NavLink>
+          <NavLink
+            to="/task-categories"
+            className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
             <FaTasks size={20} />
             <span className={`transition-all duration-300 ${styles.heading2} `}>
               Task Categories
             </span>
-          </div>
-          <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+          </NavLink>
+          <NavLink
+            to="/settings"
+            className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
             <IoSettingsSharp size={20} />
             <span className={`transition-all duration-300 ${styles.heading2} `}>
               settings
+            </span>
+          </NavLink>
+        </div>
+
+        <div className="absolute bottom-0 w-full right-0">
+          <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md ">
+            <IoMdLogOut size={20} />
+            <span className={`transition-all duration-300 ${styles.heading2} `}>
+              Logout
             </span>
           </div>
         </div>
@@ -82,12 +111,15 @@ const Sidebar = () => {
             <IoCloseSharp
               size={34}
               className="cursor-pointer animate-pulse"
-              onClick={toggleSidebar}
+              onClick={closeSidebar}
             />
           </div>
-          {/* Links */}
+          {/* NavLinks */}
           <div className="mt-16 space-y-6">
-            <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+            <NavLink
+              to="/dashboard"
+              className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md"
+              onClick={closeSidebar}>
               <MdDashboard size={20} />
               <span
                 className={`transition-all duration-300 ${styles.heading2} ${
@@ -95,8 +127,11 @@ const Sidebar = () => {
                 }`}>
                 Dashboard
               </span>
-            </div>
-            <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+            </NavLink>
+            <NavLink
+              to="vital-tasks"
+              className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md"
+              onClick={closeSidebar}>
               <MdOutlinePriorityHigh size={20} />
               <span
                 className={`transition-all duration-300 ${styles.heading2} ${
@@ -104,8 +139,11 @@ const Sidebar = () => {
                 }`}>
                 Vital Task
               </span>
-            </div>
-            <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+            </NavLink>
+            <NavLink
+              to="my-task"
+              className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md"
+              onClick={closeSidebar}>
               <BiTask size={20} />
               <span
                 className={`transition-all duration-300 ${styles.heading2} ${
@@ -113,8 +151,11 @@ const Sidebar = () => {
                 }`}>
                 My Task
               </span>
-            </div>
-            <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+            </NavLink>
+            <NavLink
+              to="task-categories"
+              className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md"
+              onClick={closeSidebar}>
               <FaTasks size={20} />
               <span
                 className={`transition-all duration-300 ${styles.heading2} ${
@@ -122,14 +163,26 @@ const Sidebar = () => {
                 }`}>
                 Task Categories
               </span>
-            </div>
-            <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
+            </NavLink>
+            <NavLink
+              to="settings"
+              className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md"
+              onClick={closeSidebar}>
               <IoSettingsSharp size={20} />
               <span
                 className={`transition-all duration-300 ${styles.heading2} ${
                   isOpen ? "block" : "hidden"
                 }`}>
                 settings
+              </span>
+            </NavLink>
+          </div>
+          <div className=" bottom-0 w-full right-0">
+            <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md ">
+              <IoMdLogOut size={20} />
+              <span
+                className={`transition-all duration-300 ${styles.heading2} `}>
+                Logout
               </span>
             </div>
           </div>
