@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { useGetUserLocal } from "../hooks/getUsersLocal";
+import { useGetUserInfo } from "../hooks/get-user-info";
 
 import {
   MdDashboard,
@@ -18,29 +18,28 @@ import { spider } from "@/assets";
 import styles from "../styles";
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const users = useGetUserLocal()
+  const { email } = useGetUserInfo();
 
   const toggleSidebar = () => {
     setIsOpen(true);
   };
   const closeSidebar = () => {
-    setIsOpen(false)
-  }
-
-  console.log("user", users)
+    setIsOpen(false);
+  };
 
   return (
     <div className="relative z-10">
       <div className="bg-black p-3 text-white h-full hidden md:block relative">
-        <div className="w-28 h-28 bg-white rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 ">
+        <div className="w-28 h-28 bg-white rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2  ">
           <img
             src={spider}
             alt="profile-image"
-            className="w-full h-full bg-cover object-cover rounded-full"
+            className="w-full h-full object-center object-cover rounded-full"
           />
         </div>
 
         <div className="mt-20 space-y-6">
+          <p className="flex items-center justify-center my-2">{email}</p>
           <NavLink
             to="/dashboard"
             className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer active:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md">
@@ -83,7 +82,7 @@ const Sidebar = () => {
           </NavLink>
         </div>
 
-        <div className="absolute bottom-0 w-full right-0">
+        <div className="fixed bottom-0 w-full right-0">
           <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md ">
             <IoMdLogOut size={20} />
             <span className={`transition-all duration-300 ${styles.heading2} `}>
