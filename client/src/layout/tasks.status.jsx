@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 
-import { wave, build } from "../assets";
-import styles, { layout } from "../styles";
+// import { wave, build } from "../assets";
+// import styles, { layout } from "../styles";
 
 import AllStatusCharts from "@/components/all-task-status";
 

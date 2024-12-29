@@ -2,7 +2,7 @@
 
 import StatusChart from "./StatusChart";
 
-const AllStatusCharts = ({ percentage }) => {
+const AllStatusCharts = () => {
   const tasks = [
     { id: 1, title: "Task 1", status: "Not Started" },
     { id: 2, title: "Task 2", status: "In Progress" },
