@@ -1,7 +1,9 @@
-import {combineReducers} from 'redux'
+import { combineReducers } from "redux";
 
-import {userReducer} from '../store/user/user.reducer'
+import { userReducer } from "../store/user/user.reducer";
+import { taskReducers } from "./tasks/tasks.reducer";
 
 export const rootReducer = combineReducers({
-    user:userReducer
-})
+  user: userReducer,
+  task: taskReducers,
+});

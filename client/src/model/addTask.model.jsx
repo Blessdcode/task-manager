@@ -1,8 +1,15 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+// import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { toast } from "react-toastify";
+
+import { axiosInstance } from "@/lib/axios";
+import { ServerApi } from "@/api/serverApi";
 import FormInput from "@/components/form.input";
 import Button from "../components/button";
+import { createTask } from "../store/tasks/tasks.action";
 
 const initialFormData = {
   title: "",
@@ -10,12 +17,14 @@ const initialFormData = {
   status: "active",
   dueDate: "",
   priority: "",
-  image: null,
+  // image: null,
 };
 
 const AddTaskModal = ({ isOpen, onClose, onSubmit }) => {
+  // const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [formData, setFormData] = useState(initialFormData);
-  const { title, description,status,  dueDate, priority } = formData;
+  const { title, description, dueDate, priority } = formData;
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -31,12 +40,22 @@ const AddTaskModal = ({ isOpen, onClose, onSubmit }) => {
     setFormData((prev) => ({ ...prev, image: file }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setFormData(initialFormData);
-    onSubmit(formData);
-
-    onClose();
+    try {
+      const response = await axiosInstance.post(
+        ServerApi.createTasks.url,
+        formData
+      );
+      toast("Task created successfully");
+      setFormData(initialFormData);
+      onSubmit(formData);
+      onClose();
+      dispatch(createTask(response.data));
+      console.log("Task created successfully", response.data);
+    } catch (error) {
+      console.log(error.message, "Error");
+    }
   };
 
   if (!isOpen) return null;
@@ -79,15 +98,15 @@ const AddTaskModal = ({ isOpen, onClose, onSubmit }) => {
                   type="radio"
                   id="priority-high"
                   name="priority"
-                  value="High"
-                  checked={priority === "High"}
+                  value="high"
+                  checked={priority === "high"}
                   onChange={handleChange}
                   className="hidden"
                 />
                 <label
                   htmlFor="priority-high"
                   className={`cursor-pointer px-4 py-2 border rounded ${
-                    priority === "High"
+                    priority === "high"
                       ? "bg-green text-white"
                       : "bg-gray-200 text-gray-700"
                   }`}>
@@ -99,15 +118,15 @@ const AddTaskModal = ({ isOpen, onClose, onSubmit }) => {
                   type="radio"
                   id="priority-medium"
                   name="priority"
-                  value="Medium"
-                  checked={priority === "Medium"}
+                  value="medium"
+                  checked={priority === "medium"}
                   onChange={handleChange}
                   className="hidden"
                 />
                 <label
                   htmlFor="priority-medium"
                   className={`cursor-pointer px-4 py-2 border rounded ${
-                    priority === "Medium"
+                    priority === "medium"
                       ? "bg-blue text-white"
                       : "bg-gray-200 text-gray-700"
                   }`}>
@@ -119,15 +138,15 @@ const AddTaskModal = ({ isOpen, onClose, onSubmit }) => {
                   type="radio"
                   id="priority-low"
                   name="priority"
-                  value="Low"
-                  checked={priority === "Low"}
+                  value="low"
+                  checked={priority === "low"}
                   onChange={handleChange}
                   className="hidden"
                 />
                 <label
                   htmlFor="priority-low"
                   className={`cursor-pointer px-4 py-2 border rounded ${
-                    priority === "Low"
+                    priority === "low"
                       ? "bg-cta text-white"
                       : "bg-gray-200 text-gray-700"
                   }`}>

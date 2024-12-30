@@ -15,6 +15,11 @@ export const ServerApi = {
     url: "/api/v1/get-user",
     method: "GET",
   },
+  createTasks: {
+    url: "/api/v1/task/create",
+    method: "Post",
+  },
+
 };
 
 // export default ServerApi;
