@@ -4,7 +4,7 @@ import ErrorResponse from "../../helpers/errorResponse.js";
 
 export const createTask = asyncHandler(async (req, res, next) => {
   try {
-    const { title, description, dueDate, priority } = req.body;
+    const { title, description, dueDate, priority, taskStatus } = req.body;
 
     if (!title || title.trim() === "") {
       return next(new ErrorResponse("Title is required", 400));
@@ -19,6 +19,7 @@ export const createTask = asyncHandler(async (req, res, next) => {
       description,
       dueDate,
       priority,
+      taskStatus,
       user: req.user._id,
     });
 
@@ -78,7 +79,7 @@ export const updateTask = asyncHandler(async (req, res, next) => {
   try {
     const userId = req.user._id;
     const { id } = req.params;
-    const { title, description, dueDate, priority, status, completed } =
+    const { title, description, dueDate, priority, status, taskStatus } =
       req.body;
 
     if (!id) {
@@ -100,7 +101,7 @@ export const updateTask = asyncHandler(async (req, res, next) => {
     task.dueDate = dueDate || task.dueDate;
     task.priority = priority || task.priority;
     task.status = status || task.status;
-    task.completed = completed || task.completed;
+    task.taskStatus = taskStatus || task.taskStatus;
 
     await task.save();
 

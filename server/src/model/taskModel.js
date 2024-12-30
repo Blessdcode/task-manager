@@ -23,13 +23,11 @@ const taskSchema = new mongoose.Schema(
       default: Date.now,
     },
 
-    completedAt: {
-      type: Date,
-    },
 
-    completed: {
-      type: Boolean,
-      default: false,
+    taskStatus: {
+      type: String,
+      enum:["completed","in progress", "not started"],
+      default: "not started",
     },
 
     priority: {

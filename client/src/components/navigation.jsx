@@ -3,33 +3,49 @@ import {
   IoCalendarClearOutline,
   IoIosNotificationsOutline,
   FaSearch,
+  FaPlus,
 } from "@/utils/icons";
 import { newDate, newDay } from "@/utils/date.moment";
+import AddTaskModal from "@/model/addTask.model";
 import styles from "../styles";
 
 const Navigation = () => {
   const [searchInput, setSearchInput] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
   const handleSearch = () => {
     console.log("Search input:", searchInput);
     localStorage.setItem("searchInput", JSON.stringify(searchInput));
   };
 
   return (
-    <div className="bg-white shadow-md flex flex-col md:flex-row pb-4 items-center gap-2">
+    <div className="bg-[#F8F8F8] shadow-md flex flex-col md:flex-row pb-4 items-center gap-2">
+      <AddTaskModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        onSubmit={(data) => console.log("Submitted data:", data)}
+      />
       {/* Desktop Navigation */}
       <div
         className={`${styles.boxWidth} py-6  md:flex items-center justify-between gap-6 hidden`}>
         <h1 className={`${styles.heading1}`}>
           <span className="text-pink">Dash</span>board
         </h1>
+        {/* search */}
         <div className="flex flex-1">
-          <div className="flex-[1.5] border shadow-md rounded-tl-lg rounded-bl-lg flex items-center gap-2 p-2">
+          <div className="flex-[1.5] border shadow-xl rounded-tl-lg rounded-bl-lg flex items-center gap-2 p-2">
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="w-full outline-none"
+              className="w-full outline-none bg-whiteSmoke"
               placeholder="Search task here..."
             />
           </div>
@@ -39,6 +55,7 @@ const Navigation = () => {
             <FaSearch size={22} />
           </button>
         </div>
+        {/* CTA */}
         <div className="flex items-center gap-2">
           <IoIosNotificationsOutline
             size={32}
@@ -50,7 +67,15 @@ const Navigation = () => {
             aria-label="Calendar"
             className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
           />
+          <FaPlus
+            size={32}
+            aria-label="Add Task"
+            className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+            onClick={handleOpenModal}
+          />
         </div>
+
+        {/* event */}
         <div className="flex items-center flex-col">
           <div className="font-bold">{newDay}</div>
           <div className="ml-3">{newDate}</div>
@@ -73,6 +98,12 @@ const Navigation = () => {
               size={26}
               aria-label="Calendar"
               className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+            />
+            <FaPlus
+              size={26}
+              aria-label="Add Task"
+              className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+              onClick={handleOpenModal}
             />
           </div>
         </div>

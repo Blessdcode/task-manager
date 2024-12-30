@@ -93,20 +93,21 @@ const Sidebar = () => {
       </div>
 
       {/* mobile */}
-      <div className="flex md:hidden mb-5 absolute top-0 ">
-        <div className="flex items-center justify-between p-2 m-3 absolute  text-white bg-black rounded-2xl ">
+        <div className="flex md:hidden items-center justify-between p-2 m-3 absolute  text-white bg-black rounded-2xl ">
           <FaBars
             size={20}
             className="cursor-pointer animate-pulse"
             onClick={toggleSidebar}
           />
         </div>
+      <div className={`flex md:hidden mb-5 absolute top-0 -left-[500px] ${isOpen ? "" : ""}`}>
         {/* sidebar */}
         <div
-          className={`bg-black text-white h-screen transition-all duration-300 z-30 ${
-            isOpen ? "w-64" : "w-0"
+          className={`bg-black text-white h-screen transition-all duration-300  ${
+            isOpen ? "w-64 z-30 " : "w-0 -z-50 left-10"
           }`}>
-          <div className="flex items-center justify-between p-4 absolute right-0">
+          <div
+            className={`flex items-center justify-between p-4 absolute right-0 `}>
             <IoCloseSharp
               size={34}
               className="cursor-pointer animate-pulse"
@@ -114,10 +115,11 @@ const Sidebar = () => {
             />
           </div>
           {/* NavLinks */}
+
           <div className="mt-16 space-y-6">
             <NavLink
               to="/dashboard"
-              className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md"
+              className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer  hover:bg-white hover:text-pink  mx-3 my-3 rounded-md"
               onClick={closeSidebar}>
               <MdDashboard size={20} />
               <span
@@ -176,6 +178,7 @@ const Sidebar = () => {
               </span>
             </NavLink>
           </div>
+
           <div className=" bottom-0 w-full right-0">
             <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md ">
               <IoMdLogOut size={20} />

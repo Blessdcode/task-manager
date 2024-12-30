@@ -8,6 +8,9 @@ const FormInput = ({
   onChange,
   className = "",
   required = false,
+  component = "input", 
+  options = [], 
+  rows = 4, 
   ...props
 }) => {
   return (
@@ -17,18 +20,52 @@ const FormInput = ({
           {label}
         </label>
       )}
-      <input
-        icon={icon}
-        id={name}
-        type={type}
-        name={name}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        required={required}
-        className="px-4 py-2 border bg-white border-[#565454] rounded-md shadow-sm focus:outline-none focus:ring-[#565454] focus:border-[#565454]  my-4"
-        {...props}
-      />
+
+      {component === "input" && (
+        <input
+          icon={icon}
+          id={name}
+          type={type}
+          name={name}
+
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          required={required}
+          className="px-4 py-2 border bg-white border-[#565454] rounded-md shadow-sm focus:outline-none focus:ring-[#565454] focus:border-[#565454] my-4"
+          {...props}
+        />
+      )}
+
+      {component === "textarea" && (
+        <textarea
+          id={name}
+          name={name}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          required={required}
+          rows={rows}
+          className="px-4 py-2 border bg-white border-[#565454] rounded-md shadow-sm focus:outline-none focus:ring-[#565454] focus:border-[#565454] my-4"
+          {...props}></textarea>
+      )}
+
+      {component === "select" && (
+        <select
+          id={name}
+          name={name}
+          value={value}
+          onChange={onChange}
+          required={required}
+          className="px-4 py-2 border bg-white border-[#565454] rounded-md shadow-sm focus:outline-none focus:ring-[#565454] focus:border-[#565454] my-4"
+          {...props}>
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      )}
     </div>
   );
 };

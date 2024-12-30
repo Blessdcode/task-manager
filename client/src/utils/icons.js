@@ -7,6 +7,7 @@ import {
   FaTasks,
   FaSignOutAlt,
   FaBars,
+  FaPlus
 } from "react-icons/fa";
 import { IoMdLock, IoMdLogOut } from "react-icons/io";
 import { FaUserPen } from "react-icons/fa6";
@@ -39,4 +40,5 @@ export {
   BiTask,
   MdOutlinePriorityHigh,
   IoMdLogOut,
+  FaPlus
 };
