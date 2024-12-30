@@ -29,8 +29,8 @@ const Sidebar = () => {
 
   return (
     <div className="relative z-10">
-      <div className="bg-black p-3 text-white h-full hidden md:block relative">
-        <div className="w-28 h-28 bg-white rounded-full absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2  ">
+      <div className="bg-black p-3 text-white h-screen hidden md:block relative">
+        <div className="w-28 h-28 bg-white rounded-full absolute top-[28px] left-1/2 transform -translate-x-1/2 -translate-y-1/2  ">
           <img
             src={spider}
             alt="profile-image"
@@ -82,7 +82,7 @@ const Sidebar = () => {
           </NavLink>
         </div>
 
-        <div className="fixed bottom-0 w-full right-0">
+        <div className="absolute bottom-0 w-full right-0">
           <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md ">
             <IoMdLogOut size={20} />
             <span className={`transition-all duration-300 ${styles.heading2} `}>

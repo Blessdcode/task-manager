@@ -19,7 +19,7 @@ const Navigation = () => {
     <div className="bg-white shadow-md flex flex-col md:flex-row pb-4 items-center gap-2">
       {/* Desktop Navigation */}
       <div
-        className={`${styles.boxWidth} md:flex items-center justify-between gap-6 hidden`}>
+        className={`${styles.boxWidth} py-6  md:flex items-center justify-between gap-6 hidden`}>
         <h1 className={`${styles.heading1}`}>
           <span className="text-pink">Dash</span>board
         </h1>

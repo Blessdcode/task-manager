@@ -5,8 +5,8 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-import styles from '../styles'
-const StatusChart = ({ status, tasks, percentage }) => {
+import styles from "../styles";
+const StatusChart = ({ status, tasks, percentage, circleBallStyles }) => {
   // Filter tasks by the given status
   const statusTasks = tasks.filter((task) => task.status === status);
 
@@ -18,7 +18,6 @@ const StatusChart = ({ status, tasks, percentage }) => {
     "In Progress": "#0225FF",
     "Not Started": "#F24E1E",
   };
-
   const backgroundColor = statusColor[status];
 
   // Chart data
@@ -28,7 +27,7 @@ const StatusChart = ({ status, tasks, percentage }) => {
       {
         data: [statusTasks.length, totalTasks - statusTasks.length],
         backgroundColor: [backgroundColor, "#D3D3D3"],
-        borderWidth: 1,
+        borderWidth: 8,
       },
     ],
   };
@@ -55,9 +54,20 @@ const StatusChart = ({ status, tasks, percentage }) => {
 
   return (
     <div className="w-full max-w-sm mx-auto text-center">
-      <Doughnut data={data} options={options} percentage={percentage} />
-      <h2 className="text-lg font-bold mb-2">{status}</h2>
-      <p className={`${styles.heading2} `}>{percentage}%</p>
+      <div className="relative">
+        <Doughnut data={data} options={options} percentage={percentage} />
+        <p
+          className={`${styles.heading1} absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  `}>
+          {percentage}%
+        </p>
+      </div>
+
+      <div>
+        <div className="flex items-center gap-2 justify-center mt-2">
+          <div className={`${circleBallStyles}`}></div>
+          <h2 className={`${styles.heading2}`}>{status}</h2>
+        </div>
+      </div>
     </div>
   );
 };

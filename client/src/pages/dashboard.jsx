@@ -21,9 +21,9 @@ const Dashboard = () => {
 
       <div className={`my-2 ${layout.section} justify-between md:p-4 gap-8 `}>
         {/* left */}
-        <TasksLayout />
+          <TasksLayout  />
         {/* right */}
-        <TasksStatus />
+          <TasksStatus />
       </div>
     </motion.div>
   );

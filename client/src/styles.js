@@ -1,5 +1,5 @@
 const styles = {
-  boxWidth: "xl:max-w-[1280px] w-full m-auto mt-6 md:mt-12 ",
+  boxWidth: "xl:max-w-[1280px] w-full m-auto  ",
 
   heading1:
     "font-semibold sm:text-[2rem] text-[1.5rem]  sm:leading-[3rem] leading-[2rem]  capitalize font-sans",

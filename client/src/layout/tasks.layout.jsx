@@ -1,11 +1,11 @@
-import { wave, build } from "../assets";
-import styles, { layout } from "../styles";
+import { build } from "../assets";
+import styles from "../styles";
 
 const TasksLayout = () => {
     return (
-      <div className="rounded-lg shadow-md w-full md:w-1/2 p-3 overflow-y-scroll h-[70vh]">
+      <div className="rounded-lg shadow-2xl w-full md:w-1/2 p-3 overflow-y-scroll h-[80vh]">
         <div className="flex justify-between">
-          <h3 className="text-pink">To-Do</h3>
+          <h3 className={`text-pink ${styles.heading2}`}>To-Do</h3>
           <p className="cursor-pointer p-2 rounded-md hover:bg-black hover:text-white text-sm">
             Add Task
           </p>
