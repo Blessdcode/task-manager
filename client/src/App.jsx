@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { Outlet } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import  { Toaster } from 'react-hot-toast';
 
 import { axiosInstance } from "./lib/axios";
 import { ServerApi } from "./api/serverApi";
@@ -13,33 +14,32 @@ import Home from "./pages/home";
 
 
 const App = () => {
-  const dispatch = useDispatch();
-  const [loading, setLoading] = useState(true);
+  // const dispatch = useDispatch();
+  // const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const checkUser = async () => {
-      try {
-        const response = await axiosInstance.get(ServerApi.getUser.url);
-        dispatch(currentUser(response.data));
-        localStorage.setItem("user", JSON.stringify(response.data));
+  // useEffect(() => {
+  //   const checkUser = async () => {
+  //     try {
+  //       const response = await axiosInstance.get(ServerApi.getUser.url);
+  //       dispatch(currentUser(response.data));
+  //       localStorage.setItem("user", JSON.stringify(response.data));
 
-        setLoading(false);
-      } catch (error) {
-        console.error("Error checking user:", error);
-        setLoading(false);
-      }
-    };
+  //       setLoading(false);
+  //     } catch (error) {
+  //       console.error("Error checking user:", error);
+  //       setLoading(false);
+  //     }
+  //   };
 
-    checkUser();
-  }, [dispatch]);
+  //   checkUser();
+  // }, [dispatch]);
 
   return (
     <div className="">
-      
       <Navigation />
       {/* <Home/> */}
       <Outlet />
-      <ToastContainer />
+      <Toaster />
     </div>
   );
 };

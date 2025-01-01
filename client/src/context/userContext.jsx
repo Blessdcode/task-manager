@@ -1,0 +1,154 @@
+import {
+  useContext,
+  useState,
+  useEffect,
+  createContext,
+  useReducer,
+} from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-hot-toast";
+import { axiosInstance } from "../lib/axios";
+import { ServerApi } from "../api/serverApi";
+import { createAction } from "../utils/createAction";
+
+const UserContext = createContext({
+  setCurrentUser: () => null,
+  currentUser: null,
+});
+
+export const USER_ACTION_TYPES = {
+  SET_CURRENT_USER: "SET_CURRENT_USER",
+};
+
+const userReducer = (state, action) => {
+  const { type, payload } = action;
+  switch (type) {
+    case USER_ACTION_TYPES.SET_CURRENT_USER:
+      return {
+        ...state,
+        currentUser: payload,
+      };
+    default:
+      throw new Error(`Unhandled type ${type} in userReducer`);
+  }
+};
+
+const INITIAL_STATE = {
+  currentUser: null,
+};
+
+export const UserContextProvider = ({ children }) => {
+  const [{ currentUser }, dispatch] = useReducer(userReducer, INITIAL_STATE);
+
+  const setCurrentUser = (user) => {
+    dispatch(createAction(USER_ACTION_TYPES.SET_CURRENT_USER, user));
+  };
+
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
+  // Register User
+  const registerUser = async (data) => {
+    setLoading(true);
+    try {
+      const res = await axiosInstance.post(ServerApi.register.url, data); 
+      toast.success("User registered successfully");
+      navigate("/login");
+    } catch (error) {
+      console.error("Error registering user", error);
+      toast.error(error.response?.data?.message || "Failed to register user");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Login User
+  const loginUser = async (data) => {
+    setLoading(true);
+    try {
+      const res = await axiosInstance.post(ServerApi.login.url, data); 
+      toast.success("User logged in successfully");
+      await getUser();
+      navigate("/");
+    } catch (error) {
+      console.error("Error logging in user", error);
+      toast.error(error.response?.data?.message || "Failed to log in user");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Logout User
+  const logoutUser = async () => {
+    setLoading(true);
+    try {
+      await axiosInstance.post(ServerApi.logout.url); // Ensure POST method
+      setCurrentUser(null);
+      toast.success("User logged out successfully");
+      navigate("/login");
+    } catch (error) {
+      console.error("Error logging out user", error);
+      toast.error(error.response?.data?.message || "Failed to log out");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Get Current User
+  const getUser = async () => {
+    setLoading(true);
+    try {
+      const res = await axiosInstance.get(ServerApi.getUser.url);
+      setCurrentUser(res.data);
+    } catch (error) {
+      console.error("Error fetching user data", error);
+      toast.error(error.response?.data?.message || "Failed to fetch user");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Check User Status
+  const userStatus = async () => {
+    setLoading(true);
+    try {
+      const res = await axiosInstance.get(ServerApi.userStatus.url);
+      const loggedIn = !!res.data;
+      if (!loggedIn) {
+        navigate("/login");
+      }
+      return loggedIn;
+    } catch (error) {
+      console.error("Error getting user login status", error);
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const checkLoginAndFetchUser = async () => {
+      const isLoggedIn = await userStatus();
+      if (isLoggedIn) {
+        await getUser();
+      }
+    };
+    checkLoginAndFetchUser();
+  }, []);
+
+  const value = {
+    registerUser,
+    loginUser,
+    logoutUser,
+    getUser,
+    userStatus,
+    loading,
+    currentUser,
+  };
+
+  return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
+};
+
+export const useUserContext = () => {
+  return useContext(UserContext);
+};
