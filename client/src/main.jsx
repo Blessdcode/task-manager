@@ -9,10 +9,10 @@ import { UserContextProvider } from "./context/userContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    {/* <Provider store={store}> */}
+    <Provider store={store}>
     <UserContextProvider>
       <RouterProvider router={router} />
     </UserContextProvider>
-    {/* </Provider> */}
+    </Provider>
   </StrictMode>
 );

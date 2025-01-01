@@ -5,7 +5,6 @@ import {
   createContext,
   useReducer,
 } from "react";
-import { useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { axiosInstance } from "../lib/axios";
 import { ServerApi } from "../api/serverApi";
@@ -44,7 +43,6 @@ export const UserContextProvider = ({ children }) => {
     dispatch(createAction(USER_ACTION_TYPES.SET_CURRENT_USER, user));
   };
 
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
   // Register User
@@ -52,8 +50,6 @@ export const UserContextProvider = ({ children }) => {
     setLoading(true);
     try {
       const res = await axiosInstance.post(ServerApi.register.url, data); 
-      toast.success("User registered successfully");
-      navigate("/login");
     } catch (error) {
       console.error("Error registering user", error);
       toast.error(error.response?.data?.message || "Failed to register user");
@@ -67,9 +63,7 @@ export const UserContextProvider = ({ children }) => {
     setLoading(true);
     try {
       const res = await axiosInstance.post(ServerApi.login.url, data); 
-      toast.success("User logged in successfully");
       await getUser();
-      navigate("/");
     } catch (error) {
       console.error("Error logging in user", error);
       toast.error(error.response?.data?.message || "Failed to log in user");
@@ -85,7 +79,6 @@ export const UserContextProvider = ({ children }) => {
       await axiosInstance.post(ServerApi.logout.url); // Ensure POST method
       setCurrentUser(null);
       toast.success("User logged out successfully");
-      navigate("/login");
     } catch (error) {
       console.error("Error logging out user", error);
       toast.error(error.response?.data?.message || "Failed to log out");
@@ -114,9 +107,7 @@ export const UserContextProvider = ({ children }) => {
     try {
       const res = await axiosInstance.get(ServerApi.userStatus.url);
       const loggedIn = !!res.data;
-      if (!loggedIn) {
-        navigate("/login");
-      }
+     
       return loggedIn;
     } catch (error) {
       console.error("Error getting user login status", error);

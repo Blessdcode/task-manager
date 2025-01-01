@@ -11,6 +11,7 @@ import { ServerApi } from "./api/serverApi";
 import { currentUser, loginStatus } from "./store/user/user.action";
 import Navigation from "./components/navigation";
 import Home from "./pages/home";
+import Sidebar from "./components/sidebar";
 
 
 const App = () => {

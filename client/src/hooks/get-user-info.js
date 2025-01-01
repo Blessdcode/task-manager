@@ -1,6 +1,8 @@
-export const useGetUserInfo = () => {
-  const { name, _id, username, email, role, photo, bio, isVerified } =
-    JSON.parse(localStorage.getItem("user")) || {};
+import { useUserContext } from "../context/userContext";
 
+export const useGetUserInfo = () => {
+    const { currentUser } = useUserContext(); 
+  
+  const { name, _id, username, email, role, photo, bio, isVerified } = currentUser || {}
   return { name, _id, username, email, role, photo, bio, isVerified };
 };

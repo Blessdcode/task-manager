@@ -1,17 +1,14 @@
-import { useState, useContext } from "react";
-import { useDispatch } from "react-redux";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaUser, FaEnvelope, FaLock, FaCheck } from "react-icons/fa";
-import { toast } from "react-toastify";
 import { motion } from "framer-motion";
+import { toast } from "react-toastify";
 import { useUserContext } from "../context/userContext";
 
-import { currentUser } from "../store/user/user.action";
 import FormInput from "./form.input";
 import styles from "../styles";
 import { signBg, bg } from "../assets/index";
-import { axiosInstance } from "@/lib/axios";
-import { ServerApi } from "@/api/serverApi";
+import Button from "./button";
 
 const initialFormData = {
   name: "",
@@ -24,10 +21,10 @@ const initialFormData = {
 
 const RegisterForm = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
-  const { register } = useUserContext();
+  const { registerUser } = useUserContext(); 
   const [formData, setFormData] = useState(initialFormData);
   const [errorMessage, setErrorMessage] = useState(null);
+  const [isLoading, setIsLoading] = useState(false); 
   const { name, username, email, password, confirmPassword, termsAccepted } =
     formData;
 
@@ -59,7 +56,6 @@ const RegisterForm = () => {
     return null;
   };
 
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -68,25 +64,22 @@ const RegisterForm = () => {
       setErrorMessage(validationError);
       return;
     }
-    register(formData);
-     setFormData(initialFormData);
 
-    // try {
-    //   const response = await axiosInstance.post(ServerApi.register.url, {
-    //     name,
-    //     username,
-    //     email,
-    //     password,
-    //   });
-    //   toast("User registered successfully");
-    //   setFormData(initialFormData);
-    //   dispatch(currentUser(response.data));
-    //   console.log("User registered successfully", response.data);
-    //   setErrorMessage(null);
-    //   navigate("/login");
-    // } catch (error) {
-    //   setErrorMessage(error.response?.data?.message || "Registration failed");
-    // }
+    setIsLoading(true);
+    setErrorMessage(null);
+
+    try {
+      await registerUser(formData); 
+      toast.success("User registered successfully");
+
+      setFormData(initialFormData); 
+      navigate("/login"); 
+    } catch (error) {
+      console.error("Registration failed:", error);
+      setErrorMessage(error.response?.data?.message || "Registration failed");
+    } finally {
+      setIsLoading(false); 
+    }
   };
 
   return (
@@ -160,11 +153,14 @@ const RegisterForm = () => {
               />
               <label htmlFor="terms">I agree to all terms</label>
             </div>
-            <button
+            <Button
               type="submit"
-              className=" py-2 px-4 bg-pink text-white font-semibold rounded-md  transition my-4">
-              Register
-            </button>
+              disabled={isLoading} 
+              className={`py-2 px-4 bg-pink text-white font-semibold rounded-md transition my-4 ${
+                isLoading ? "opacity-50 cursor-not-allowed" : ""
+              }`}>
+              {isLoading ? "Registering..." : "Register"}
+            </Button>
             {errorMessage && (
               <div className="text-red-600 text-sm">{errorMessage}</div>
             )}

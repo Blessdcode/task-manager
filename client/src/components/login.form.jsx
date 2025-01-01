@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { toast } from "react-toastify";
 
-import { axiosInstance } from "@/lib/axios";
-import { ServerApi } from "@/api/serverApi";
+import { useUserContext } from "../context/userContext";
 
 import FormInput from "./form.input";
 import styles from "../styles";
 import { loginBg, bg } from "../assets/index";
+import Button from "./button";
 
 const initialFormData = {
   email: "",
@@ -16,6 +17,9 @@ const initialFormData = {
 
 const LoginForm = () => {
   const navigate = useNavigate();
+  const { loginUser } = useUserContext();
+  const [isLoading, setIsLoading] = useState(false);
+
   const [formData, setFormData] = useState(initialFormData);
   const { email, password } = formData;
   const [errorMessage, setErrorMessage] = useState(null);
@@ -31,18 +35,20 @@ const LoginForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
+    setErrorMessage(null);
+
     try {
-      const response = await axiosInstance.post(ServerApi.login.url, {
-        email,
-        password,
-      });
+      await loginUser(formData);
+      toast.success("User logged in successfully");
+
       setFormData(initialFormData);
-      console.log("User registered successfully", response.data);
-      setErrorMessage(null);
       navigate("/");
     } catch (error) {
-      setErrorMessage(error.response?.data?.message);
-      console.log(error);
+      console.error("Registration failed:", error);
+      setErrorMessage(error.response?.data?.message || "Registration failed");
+    } finally {
+      setIsLoading(false);
     }
   };
   return (
@@ -79,11 +85,14 @@ const LoginForm = () => {
               required
             />
             <p>Forget Password</p>
-            <button
+            <Button
               type="submit"
-              className=" py-2 px-4 bg-pink text-white font-semibold rounded-md  transition my-4">
-              Login
-            </button>
+              disabled={isLoading}
+              className={`py-2 px-4 bg-pink text-white font-semibold rounded-md transition my-4 ${
+                isLoading ? "opacity-50 cursor-not-allowed" : ""
+              }`}>
+              {isLoading ? "Loggin..." : "Login"}
+            </Button>
             {errorMessage && (
               <div className="text-red-600 text-sm">{errorMessage}</div>
             )}

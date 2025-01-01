@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { toast } from "react-hot-toast";
 import { useGetUserInfo } from "../hooks/get-user-info";
 import { axiosInstance } from "@/lib/axios";
 import { ServerApi } from "@/api/serverApi";
+import {useUserContext} from '../context/userContext'
 import {
   MdDashboard,
   FaTasks,
@@ -19,6 +20,7 @@ import { spider } from "@/assets";
 
 import styles from "../styles";
 const Sidebar = () => {
+  const { logoutUser, currentUser } = useUserContext();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const { email } = useGetUserInfo();
@@ -32,12 +34,11 @@ const Sidebar = () => {
 
   const handelLogout = async () => {
     try {
-      const logoout = await axiosInstance.post(ServerApi.logout.url);
-      toast.success("Logout successfully");
-      console.log("User registered successfully", logoout.data);
+      logoutUser();
+      console.log("User registered successfully");
       navigate("/");
     } catch (error) {
-      console.log(error.logout?.data?.message || "Registration failed");
+      console.log(error.logout?.data?.message || "log out failed");
     }
   };
 
@@ -94,15 +95,16 @@ const Sidebar = () => {
               settings
             </span>
           </NavLink>
-        </div>
 
-        <div className="absolute bottom-0 w-full right-0" onClick={handelLogout}>
-          <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md ">
+          <NavLink
+            to={`${currentUser ? "/" : "/login"}`}
+            className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md "
+            onClick={handelLogout}>
             <IoMdLogOut size={20} />
             <span className={`transition-all duration-300 ${styles.heading2} `}>
-              Logout
+              {currentUser ? "Logout" : "Login"}
             </span>
-          </div>
+          </NavLink>
         </div>
       </div>
 
