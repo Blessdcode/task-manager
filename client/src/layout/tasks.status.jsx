@@ -7,7 +7,7 @@ import styles from "../styles";
 
 const TasksStatus = () => {
   return (
-    <div className="w-1/2">
+    <div className="">
       <div className="shadow-xl p-4 rounded-2xl mb-4">
         <div className="w-1/3 md:w-full mx-auto ">
           <h3 className={`text-pink ${styles.heading2}`}> Task Status</h3>

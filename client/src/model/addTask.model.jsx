@@ -1,15 +1,12 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-// import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
 
-import { axiosInstance } from "@/lib/axios";
-import { ServerApi } from "@/api/serverApi";
+import { apiCreateTask } from "../store/tasks/tasks.action";
 import FormInput from "@/components/form.input";
 import Button from "../components/button";
-import { createTask } from "../store/tasks/tasks.action";
 
 const initialFormData = {
   title: "",
@@ -17,15 +14,16 @@ const initialFormData = {
   status: "active",
   dueDate: "",
   priority: "",
-  // image: null,
+  image: null,
 };
 
-const AddTaskModal = ({ isOpen, onClose, onSubmit }) => {
-  // const navigate = useNavigate();
+const AddTaskModal = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
+
   const [formData, setFormData] = useState(initialFormData);
   const { title, description, dueDate, priority } = formData;
 
+  // Handle form input changes
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -35,26 +33,48 @@ const AddTaskModal = ({ isOpen, onClose, onSubmit }) => {
     }));
   };
 
+  // Handle file uploads
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     setFormData((prev) => ({ ...prev, image: file }));
   };
 
+  // Validate the form before submission
+  const validateForm = () => {
+    if (!title || title.trim() === "") {
+      toast.error("Title is required");
+      return false;
+    }
+    if (!description || description.trim() === "") {
+      toast.error("Description is required");
+      return false;
+    }
+    if (!dueDate) {
+      toast.error("Due Date is required");
+      return false;
+    }
+    if (!priority) {
+      toast.error("Priority is required");
+      return false;
+    }
+    return true;
+  };
+
+  // Submit the form
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!validateForm()) return;
+
     try {
-      const response = await axiosInstance.post(
-        ServerApi.createTasks.url,
-        formData
-      );
-      toast("Task created successfully");
-      setFormData(initialFormData);
-      onSubmit(formData);
-      onClose();
-      dispatch(createTask(response.data));
-      console.log("Task created successfully", response.data);
+      const taskData = { ...formData };
+      dispatch(apiCreateTask(taskData)); 
+      toast.success("Task created successfully");
+      setFormData(initialFormData); 
+      onClose(); 
     } catch (error) {
-      console.log(error.message, "Error");
+      toast.error("Failed to create task");
+      console.error("Error creating task:", error.message);
     }
   };
 
@@ -87,72 +107,41 @@ const AddTaskModal = ({ isOpen, onClose, onSubmit }) => {
             name="dueDate"
             value={dueDate}
             onChange={handleChange}
+            required
           />
 
           {/* Priority */}
           <div>
             <label className="block text-sm font-medium mb-2">Priority</label>
             <div className="flex items-center space-x-4">
-              <div className="flex items-center">
-                <input
-                  type="radio"
-                  id="priority-high"
-                  name="priority"
-                  value="high"
-                  checked={priority === "high"}
-                  onChange={handleChange}
-                  className="hidden"
-                />
-                <label
-                  htmlFor="priority-high"
-                  className={`cursor-pointer px-4 py-2 border rounded ${
-                    priority === "high"
-                      ? "bg-green text-white"
-                      : "bg-gray-200 text-gray-700"
-                  }`}>
-                  High
-                </label>
-              </div>
-              <div className="flex items-center">
-                <input
-                  type="radio"
-                  id="priority-medium"
-                  name="priority"
-                  value="medium"
-                  checked={priority === "medium"}
-                  onChange={handleChange}
-                  className="hidden"
-                />
-                <label
-                  htmlFor="priority-medium"
-                  className={`cursor-pointer px-4 py-2 border rounded ${
-                    priority === "medium"
-                      ? "bg-blue text-white"
-                      : "bg-gray-200 text-gray-700"
-                  }`}>
-                  Medium
-                </label>
-              </div>
-              <div className="flex items-center">
-                <input
-                  type="radio"
-                  id="priority-low"
-                  name="priority"
-                  value="low"
-                  checked={priority === "low"}
-                  onChange={handleChange}
-                  className="hidden"
-                />
-                <label
-                  htmlFor="priority-low"
-                  className={`cursor-pointer px-4 py-2 border rounded ${
-                    priority === "low"
-                      ? "bg-cta text-white"
-                      : "bg-gray-200 text-gray-700"
-                  }`}>
-                  Low
-                </label>
-              </div>
+              {["high", "medium", "low"].map((level) => (
+                <div key={level} className="flex items-center">
+                  <input
+                    type="radio"
+                    id={`priority-${level}`}
+                    name="priority"
+                    value={level}
+                    checked={priority === level}
+                    onChange={handleChange}
+                    className="hidden"
+                  />
+                  <label
+                    htmlFor={`priority-${level}`}
+                    className={`cursor-pointer px-4 py-2 border rounded ${
+                      priority === level
+                        ? `bg-${
+                            level === "high"
+                              ? "green"
+                              : level === "medium"
+                              ? "blue"
+                              : "cta"
+                          } text-white`
+                        : "bg-gray-200 text-gray-700"
+                    }`}>
+                    {level.charAt(0).toUpperCase() + level.slice(1)}
+                  </label>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -164,6 +153,7 @@ const AddTaskModal = ({ isOpen, onClose, onSubmit }) => {
             value={description}
             onChange={handleChange}
             rows={6}
+            required
           />
 
           {/* Image Upload */}

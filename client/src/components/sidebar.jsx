@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useGetUserInfo } from "../hooks/get-user-info";
-
+import { axiosInstance } from "@/lib/axios";
+import { ServerApi } from "@/api/serverApi";
 import {
   MdDashboard,
   FaTasks,
@@ -17,6 +19,7 @@ import { spider } from "@/assets";
 
 import styles from "../styles";
 const Sidebar = () => {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const { email } = useGetUserInfo();
 
@@ -25,6 +28,17 @@ const Sidebar = () => {
   };
   const closeSidebar = () => {
     setIsOpen(false);
+  };
+
+  const handelLogout = async () => {
+    try {
+      const logoout = await axiosInstance.post(ServerApi.logout.url);
+      toast.success("Logout successfully");
+      console.log("User registered successfully", logoout.data);
+      navigate("/");
+    } catch (error) {
+      console.log(error.logout?.data?.message || "Registration failed");
+    }
   };
 
   return (
@@ -82,7 +96,7 @@ const Sidebar = () => {
           </NavLink>
         </div>
 
-        <div className="absolute bottom-0 w-full right-0">
+        <div className="absolute bottom-0 w-full right-0" onClick={handelLogout}>
           <div className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink p-3 mx-3 my-3 rounded-md ">
             <IoMdLogOut size={20} />
             <span className={`transition-all duration-300 ${styles.heading2} `}>
@@ -93,14 +107,17 @@ const Sidebar = () => {
       </div>
 
       {/* mobile */}
-        <div className="flex md:hidden items-center justify-between p-2 m-3 absolute  text-white bg-black rounded-2xl ">
-          <FaBars
-            size={20}
-            className="cursor-pointer animate-pulse"
-            onClick={toggleSidebar}
-          />
-        </div>
-      <div className={`flex md:hidden mb-5 absolute top-0 -left-[500px] ${isOpen ? "" : ""}`}>
+      <div className="flex md:hidden items-center justify-between p-2 m-3 absolute  text-white bg-black rounded-2xl ">
+        <FaBars
+          size={20}
+          className="cursor-pointer animate-pulse"
+          onClick={toggleSidebar}
+        />
+      </div>
+      <div
+        className={`flex md:hidden mb-5 absolute top-0 -left-[500px] ${
+          isOpen ? "" : ""
+        }`}>
         {/* sidebar */}
         <div
           className={`bg-black text-white h-screen transition-all duration-300  ${
