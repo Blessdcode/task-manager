@@ -1,9 +1,10 @@
 /* eslint-disable react/prop-types */
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { useDispatch } from "react-redux";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
 
+import { useTaskContext } from "../context/task.Context";
 import { apiCreateTask } from "../store/tasks/tasks.action";
 import FormInput from "@/components/form.input";
 import Button from "../components/button";
@@ -18,6 +19,7 @@ const initialFormData = {
 };
 
 const AddTaskModal = ({ isOpen, onClose }) => {
+  const { createTask } = useTaskContext();
   const dispatch = useDispatch();
 
   const [formData, setFormData] = useState(initialFormData);
@@ -67,13 +69,10 @@ const AddTaskModal = ({ isOpen, onClose }) => {
     if (!validateForm()) return;
 
     try {
-      const taskData = { ...formData };
-      dispatch(apiCreateTask(taskData)); 
-      toast.success("Task created successfully");
-      setFormData(initialFormData); 
-      onClose(); 
+      createTask(formData);
+      setFormData(initialFormData);
+      onClose();
     } catch (error) {
-      toast.error("Failed to create task");
       console.error("Error creating task:", error.message);
     }
   };
@@ -172,12 +171,12 @@ const AddTaskModal = ({ isOpen, onClose }) => {
 
           {/* Buttons */}
           <div className="flex justify-end space-x-4">
-            <button
+            <Button
+            variant="danger"
               type="button"
-              onClick={onClose}
               className="bg-gray-200 text-gray-700 px-4 py-2 rounded">
               Cancel
-            </button>
+            </Button>
             <Button
               type="submit"
               className="bg-blue-500 text-white px-4 py-2 rounded">

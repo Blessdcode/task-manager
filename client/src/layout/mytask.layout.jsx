@@ -1,59 +1,99 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useTaskContext } from "../context/task.Context";
+import { toast } from "react-hot-toast";
 
 import styles from "../styles";
 import { build } from "../assets";
 import { selectTaskById } from "../store/tasks/task.selector";
 import { apiGetTasksUserId } from "../store/tasks/tasks.action";
+import Button from "../components/button";
 
-const MyTasks = () => {
-  const dispatch = useDispatch();
-  const tasks = useSelector(selectTaskById);
+const MyTasks = ({ task }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const { loading, deleteTask } = useTaskContext()
+  const toggleOpen = () => {
+    setIsOpen(!isOpen);
+  };
+  const {
+    description,
+    createdAt,
+    dueDate,
+    priority,
+    status,
+    taskStatus,
+    title,
+    updatedAt,
+    _id,
+  } = task;
 
-  console.log(tasks, "my tasks");
+  const handleDelete = (taskId) => {
+    if (window.confirm("Are you sure you want to delete this task?")) {
+      deleteTask(taskId);
+    }
+  };
+  console.log(deleteTask);
 
-  useEffect(() => {
-    dispatch(apiGetTasksUserId());
-  }, [dispatch]);
+  if (loading) return <p>Loading task details...</p>;
   return (
-    <div className="relative p-3 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-4 overflow-y-scroll ">
-      <div className="border border-lightGray rounded-md p-3 my-2 gap-2">
+    <div className="relative">
+      <div className="relative p-3  gap-4 overflow-y-scroll border border-lightGray h-[280px] my-4">
         <h3 className={`${styles.heading2} flex justify-between items-center`}>
-          Landing page design for travel website
-          <span className="text-gray-400 cursor-pointer hover:text-gray-500">
+          {title}
+          <span
+            className="text-gray-400 cursor-pointer hover:text-gray-500"
+            onClick={toggleOpen}>
             ...
           </span>
         </h3>
         <div className={`flex md:flex-row flex-col py-5`}>
-          <p className={`${styles.paragraph}`}>
-            Get the work done by EOD and discuss with client before leaving. (4
-            PM | Meeting Room). Lorem ipsum, dolor sit amet consectetur
-            adipisicing elit. Laudantium dolores animi numquam laboriosam, vero
-            similique exercitationem a illo distinctio rem.
-          </p>
-          <img
+          <p className={`${styles.paragraph}`}>{description}</p>
+          {/* <img
             src={build}
             alt="task-image"
             className="md:w-[150px] h-[120px] object-cover object-center rounded-md"
-          />
+          /> */}
         </div>
         <div className="flex gap-3">
-          <p className="text-sm md:text-base">
+          <p className="text-sm md:text-base capitalize">
             Priority:{" "}
             <span className="text-[#42ADE2] text-sm md:text-base">
               {" "}
-              Moderate
+              {priority}
             </span>
           </p>
-          <p className="text-sm md:text-base">
+          <p className="text-sm md:text-base capitalize">
             Status:{" "}
-            <span className="text-pink text-sm md:text-base"> Not Started</span>
+            <span className="text-pink text-sm md:text-base">
+              {" "}
+              {taskStatus}
+            </span>
           </p>
           <div className="text-lightGray text-sm md:text-base">
-            Created on: 19/06/2023
+            Created on: {}
           </div>
         </div>
       </div>
+
+      {isOpen && (
+        <div className="absolute top-16 right-10 w-fit h-fit bg-white p-4 text-black rounded-xl shadow-2xl">
+          <div className="flex  gap-2 justify-between items-center w-full">
+            <Button
+              type="button"
+              variant="danger"
+              onClick={() => handleDelete(_id)}
+              className=" text-gray-700 px-4 py-2 rounded">
+              Delete
+            </Button>
+            <Button
+              type="button"
+              // onClick={onClose}
+              className="bg-gray-200 text-gray-700 px-4 py-2 rounded">
+              Edit
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

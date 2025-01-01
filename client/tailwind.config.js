@@ -5,13 +5,14 @@ export default {
     extend: {
       colors: {
         transparent: "transparent",
+        other: "#02148a",
         gold: "#EBA352",
         whiteSmoke: "#F5F8FF",
         green: "#05A301",
         cta: "#F24E1E",
         pink: "#FF6767",
         pinkDark: "#ff9e9e",
-        blue: "#0225FF",
+        blue: "#0225ff",
         lightGray: "#747474",
         darkGray: "#A1A3AB",
       },

@@ -27,7 +27,6 @@ const FormInput = ({
           id={name}
           type={type}
           name={name}
-
           value={value}
           onChange={onChange}
           placeholder={placeholder}

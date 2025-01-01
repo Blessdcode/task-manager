@@ -13,7 +13,7 @@ const Button = ({
 }) => {
   const variants = {
     primary:
-      "bg-cta text-white transition-all duration-300 hover:bg-pink",
+      "bg-green text-white transition-all duration-300 hover:bg-pink",
     secondary: "bg-green text-white ",
     danger: "bg-pink text-white hover:bg-pinkDark",
     outline:

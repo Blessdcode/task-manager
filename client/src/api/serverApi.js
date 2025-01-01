@@ -27,6 +27,14 @@ export const ServerApi = {
     url: "/api/v1/task",
     method: "Get",
   },
+  getTask: {
+    url: "/api/v1/task/:id",
+    method: "Get",
+  },
+  deleteTask: {
+    url: "/api/v1/task",
+    method: "Delete",
+  },
 };
 
 // export default ServerApi;

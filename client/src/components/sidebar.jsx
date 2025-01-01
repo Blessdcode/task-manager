@@ -25,6 +25,8 @@ const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { email } = useGetUserInfo();
 
+  console.log(currentUser,"user")
+
   const toggleSidebar = () => {
     setIsOpen(true);
   };
