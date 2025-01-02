@@ -1,11 +1,9 @@
 /* eslint-disable react/prop-types */
 import { useState, useContext } from "react";
-import { useDispatch } from "react-redux";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
 
 import { useTaskContext } from "../context/task.Context";
-import { apiCreateTask } from "../store/tasks/tasks.action";
 import FormInput from "@/components/form.input";
 import Button from "../components/button";
 
@@ -20,7 +18,6 @@ const initialFormData = {
 
 const AddTaskModal = ({ isOpen, onClose }) => {
   const { createTask } = useTaskContext();
-  const dispatch = useDispatch();
 
   const [formData, setFormData] = useState(initialFormData);
   const { title, description, dueDate, priority } = formData;
@@ -35,11 +32,7 @@ const AddTaskModal = ({ isOpen, onClose }) => {
     }));
   };
 
-  // Handle file uploads
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    setFormData((prev) => ({ ...prev, image: file }));
-  };
+
 
   // Validate the form before submission
   const validateForm = () => {
@@ -155,25 +148,12 @@ const AddTaskModal = ({ isOpen, onClose }) => {
             required
           />
 
-          {/* Image Upload */}
-          <div>
-            <label className="block text-sm font-medium mb-1" htmlFor="image">
-              Upload Image
-            </label>
-            <input
-              type="file"
-              id="image"
-              name="image"
-              onChange={handleFileChange}
-              className="w-full border rounded px-3 py-2"
-            />
-          </div>
-
           {/* Buttons */}
           <div className="flex justify-end space-x-4">
             <Button
-            variant="danger"
+              variant="danger"
               type="button"
+              onClick={onClose}
               className="bg-gray-200 text-gray-700 px-4 py-2 rounded">
               Cancel
             </Button>

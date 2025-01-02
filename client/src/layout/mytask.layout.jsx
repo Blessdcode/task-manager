@@ -1,97 +1,137 @@
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+/* eslint-disable react/prop-types */
+import { useState } from "react";
 import { useTaskContext } from "../context/task.Context";
-import { toast } from "react-hot-toast";
 
-import styles from "../styles";
-import { build } from "../assets";
-import { selectTaskById } from "../store/tasks/task.selector";
-import { apiGetTasksUserId } from "../store/tasks/tasks.action";
 import Button from "../components/button";
+import EditTaskModel from "../model/editTask.model";
+import { formatTime } from "../utils/date.moment";
 
 const MyTasks = ({ task }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const { loading, deleteTask } = useTaskContext()
+  const { loading, deleteTask } = useTaskContext();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+
   const toggleOpen = () => {
     setIsOpen(!isOpen);
   };
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setIsOpen(false);
+  };
+
+  const handleDelete = (taskId) => {
+    if (window.confirm("Are you sure you want to delete this task?")) {
+      deleteTask(taskId);
+      setIsOpen(false);
+    }
+  };
+
   const {
     description,
     createdAt,
     dueDate,
     priority,
-    status,
     taskStatus,
     title,
     updatedAt,
     _id,
   } = task;
 
-  const handleDelete = (taskId) => {
-    if (window.confirm("Are you sure you want to delete this task?")) {
-      deleteTask(taskId);
+  const getPriorityColor = () => {
+    switch (priority) {
+      case "high":
+        return "bg-red-100 text-red-600";
+      case "medium":
+        return "bg-yellow-100 text-yellow-600";
+      case "low":
+        return "bg-lightgreen text-green";
+      default:
+        return "bg-gray-100 text-gray-600";
     }
   };
-  console.log(deleteTask);
 
-  if (loading) return <p>Loading task details...</p>;
+  
+
   return (
     <div className="relative">
-      <div className="relative p-3  gap-4 overflow-y-scroll border border-lightGray h-[280px] my-4">
-        <h3 className={`${styles.heading2} flex justify-between items-center`}>
-          {title}
+      <EditTaskModel
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        task={task}
+        onSubmit={(data) => console.log("Submitted data:", data)}
+      />
+
+      {/* Card Container */}
+      <div className="bg-white shadow-md rounded-lg p-5 mb-6  ">
+        {/* Card Header */}
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-semibold text-gray-800 capitalize">
+            {title}
+          </h3>
           <span
-            className="text-gray-400 cursor-pointer hover:text-gray-500"
+            className="text-gray-500 text-lg cursor-pointer hover:text-gray-700"
             onClick={toggleOpen}>
             ...
           </span>
-        </h3>
-        <div className={`flex md:flex-row flex-col py-5`}>
-          <p className={`${styles.paragraph}`}>{description}</p>
-          {/* <img
-            src={build}
-            alt="task-image"
-            className="md:w-[150px] h-[120px] object-cover object-center rounded-md"
-          /> */}
         </div>
-        <div className="flex gap-3">
-          <p className="text-sm md:text-base capitalize">
-            Priority:{" "}
-            <span className="text-[#42ADE2] text-sm md:text-base">
-              {" "}
-              {priority}
-            </span>
+
+        {/* Card Body */}
+        <p className="text-sm text-gray-600 mb-4 overflow-y-scroll overflow-hidden h-[200px]">
+          {description}
+        </p>
+
+        <div className="flex items-center justify-between text-sm text-gray-500">
+          <p>
+            <strong>Created:</strong> {formatTime(createdAt)}
           </p>
-          <p className="text-sm md:text-base capitalize">
-            Status:{" "}
-            <span className="text-pink text-sm md:text-base">
-              {" "}
-              {taskStatus}
-            </span>
+          <p>
+            <strong>Due:</strong> {formatTime(dueDate)}
           </p>
-          <div className="text-lightGray text-sm md:text-base">
-            Created on: {}
-          </div>
+        </div>
+
+        <div className="flex items-center justify-between mt-4">
+          {/* Priority Badge */}
+          <span
+            className={`inline-block px-3 py-1 text-xs font-medium rounded ${getPriorityColor()}`}>
+            Priority: {priority}
+          </span>
+
+          {/* Task Status */}
+          <span
+            className={`text-sm font-semibold capitalize ${
+              taskStatus === "completed"
+                ? "text-green-500"
+                : taskStatus === "in progress"
+                ? "text-blue-500"
+                : "text-gray-500"
+            }`}>
+            Status: {taskStatus}
+          </span>
         </div>
       </div>
 
+      {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute top-16 right-10 w-fit h-fit bg-white p-4 text-black rounded-xl shadow-2xl">
-          <div className="flex  gap-2 justify-between items-center w-full">
-            <Button
-              type="button"
-              variant="danger"
-              onClick={() => handleDelete(_id)}
-              className=" text-gray-700 px-4 py-2 rounded">
-              Delete
-            </Button>
-            <Button
-              type="button"
-              // onClick={onClose}
-              className="bg-gray-200 text-gray-700 px-4 py-2 rounded">
-              Edit
-            </Button>
-          </div>
+        <div className="absolute top-16 right-10 w-48 bg-white p-4 rounded-lg shadow-lg">
+          <Button
+            type="button"
+            variant="danger"
+            onClick={() => handleDelete(_id)}
+            className="text-red-600 px-4 py-2 w-full rounded mb-2 bg-red-50 hover:bg-red-100">
+            Delete
+          </Button>
+          <Button
+            type="button"
+            onClick={handleOpenModal}
+            className="text-blue-600 px-4 py-2 w-full rounded bg-blue-50 hover:bg-blue-100">
+            Edit
+          </Button>
         </div>
       )}
     </div>

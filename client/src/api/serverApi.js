@@ -28,8 +28,12 @@ export const ServerApi = {
     method: "Get",
   },
   getTask: {
-    url: "/api/v1/task/:id",
+    url: "/api/v1/task",
     method: "Get",
+  },
+  updateTask: {
+    url: (id) => `/api/v1/task/${id}`, 
+    method: "PATCH",
   },
   deleteTask: {
     url: "/api/v1/task",

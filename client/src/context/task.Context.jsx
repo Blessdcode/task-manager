@@ -1,9 +1,4 @@
-import {
-  useContext,
-  useState,
-  useEffect,
-  createContext,
-} from "react";
+import { useContext, useState, useEffect, createContext } from "react";
 import { toast } from "react-hot-toast";
 import { axiosInstance } from "../lib/axios";
 import { ServerApi } from "../api/serverApi";
@@ -13,10 +8,13 @@ const TaskContext = createContext();
 
 export const TaskContextProvider = ({ children }) => {
   const { currentUser } = useUserContext();
-  const userId = currentUser?._id; 
+  const userId = currentUser?._id;
   const [tasks, setTasks] = useState([]);
+  const [task, setTask] = useState({});
   const [loading, setLoading] = useState(false);
 
+  console.log(tasks, "tasks");
+  console.log(task, "task");
   // Create a new task
   const createTask = async (task) => {
     if (!userId) {
@@ -54,6 +52,7 @@ export const TaskContextProvider = ({ children }) => {
     try {
       const res = await axiosInstance.get(`${ServerApi.getTask.url}/${taskId}`);
       console.log(res.data, "Fetched Task");
+      setTask(res.data.tasks);
       return res.data;
     } catch (error) {
       console.error("Error fetching task", error);
@@ -73,11 +72,11 @@ export const TaskContextProvider = ({ children }) => {
     setLoading(true);
     try {
       const res = await axiosInstance.get(ServerApi.getTasks.url, {
-        params: { userId }, 
+        params: { userId },
       });
       console.log("Fetched Tasks", res.data.tasks);
 
-      setTasks(res.data.tasks); 
+      setTasks(res.data.tasks);
     } catch (error) {
       console.error("Error fetching tasks", error);
       toast.error(error.response?.data?.message || "Failed to fetch tasks");
@@ -86,6 +85,30 @@ export const TaskContextProvider = ({ children }) => {
     }
   };
 
+  const updateTask = async (task) => {
+    const { _id, ...data } = task;
+    if (!_id) {
+      toast.error("Task ID is required to update the task.");
+      return;
+    }
+
+    try {
+      const res = await axiosInstance.patch(
+        ServerApi.updateTask.url(_id),
+        data
+      );
+      const newTasks = tasks.map((tsk) =>
+        tsk._id === res.data._id ? res.data : tsk
+      );
+      setTasks(newTasks);
+      toast.success("Task updated successfully");
+    } catch (error) {
+      console.error("Error updating task:", error);
+      toast.error(error.response?.data?.message || "Failed to update task");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const deleteTask = async (taskId) => {
     setLoading(true);
@@ -100,7 +123,16 @@ export const TaskContextProvider = ({ children }) => {
       setLoading(false);
     }
   };
-  const value = { tasks, createTask, getTask, getTasks, loading, deleteTask };
+  const value = {
+    tasks,
+    task,
+    createTask,
+    getTask,
+    getTasks,
+    updateTask,
+    loading,
+    deleteTask,
+  };
 
   return <TaskContext.Provider value={value}>{children}</TaskContext.Provider>;
 };
