@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useUserContext } from "../context/userContext";
+import { useGetUserInfo } from "../hooks/get-user-info";
+
 import {
   MdDashboard,
   FaTasks,
@@ -10,13 +12,14 @@ import {
   IoCloseSharp,
   MdOutlinePriorityHigh,
   IoMdLogOut,
-  FaUser
+  FaUser,
 } from "../utils/icons";
 
 import { spider } from "@/assets";
 import styles from "../styles";
 
 const Sidebar = () => {
+  const { username } = useGetUserInfo();
   const { logoutUser, currentUser } = useUserContext();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
@@ -31,6 +34,10 @@ const Sidebar = () => {
       console.error("Error logging out", error.message);
     }
   };
+
+  const handleLogin = () => {
+    navigate("/login");
+  }
 
   const navItems = [
     { path: "/dashboard", label: "Dashboard", icon: MdDashboard },
@@ -53,23 +60,23 @@ const Sidebar = () => {
     </NavLink>
   );
 
+  const splitName = username ? username.split("") : "Guest";
+  const initials = `${splitName[0]}${splitName[1]}`.toUpperCase();
+
   return (
     <div className="relative z-10">
       {/* Desktop Sidebar */}
       <div className="bg-black p-3 text-white h-screen hidden md:block relative">
-        <div className="w-28 h-28 bg-white rounded-full absolute top-[28px] left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-          <img
-            src={spider}
-            alt="profile-image"
-            className="w-full h-full object-cover rounded-full"
-          />
+        <div
+          className={`${styles.flexCenter}  bg-cta object-center text-white ${styles.heading1} w-28 h-28  rounded-full absolute top-[28px] left-1/2 transform -translate-x-1/2 -translate-y-1/2`}>
+          {initials}
         </div>
         <div className="mt-20 space-y-6">
           <p className="text-center">{currentUser?.email || "Guest"}</p>
           {navItems.map(renderNavLink)}
           <div
             className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink mx-3 my-3 rounded-md"
-            onClick={handleLogout}>
+            onClick={currentUser ? handleLogout : handleLogin}>
             <IoMdLogOut size={20} />
             <span className={`transition-all duration-300 ${styles.heading2}`}>
               {currentUser ? "Logout" : "Login"}

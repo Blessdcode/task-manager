@@ -17,17 +17,17 @@ const initialFormData = {
 };
 
 const EditTaskModel = ({ isOpen, onClose, task }) => {
-  const {  updateTask, tasks } = useTaskContext();
+  const { updateTask, tasks } = useTaskContext();
 
   const [formData, setFormData] = useState(initialFormData);
   const { _id, title, description, dueDate, priority, taskStatus } = formData;
 
- useEffect(() => {
+  useEffect(() => {
     if (task) {
-      setFormData(task); 
+      setFormData(task);
     }
   }, [task]);
-    
+
   // Handle form input changes
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -74,8 +74,7 @@ const EditTaskModel = ({ isOpen, onClose, task }) => {
     } catch (error) {
       console.error("Error creating task:", error.message);
     }
-    };
-   
+  };
 
   if (!isOpen) return null;
 
@@ -132,7 +131,7 @@ const EditTaskModel = ({ isOpen, onClose, task }) => {
                             level === "high"
                               ? "green"
                               : level === "medium"
-                              ? "blue"
+                              ? "[#0225FF]"
                               : "cta"
                           } text-white`
                         : "bg-gray-200 text-gray-700"

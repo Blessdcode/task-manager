@@ -18,7 +18,7 @@ export const TaskContextProvider = ({ children }) => {
   // Create a new task
   const createTask = async (task) => {
     if (!userId) {
-      toast.error("User ID is required to create a task.");
+      toast.error("Login required to create a task.");
       return;
     }
 

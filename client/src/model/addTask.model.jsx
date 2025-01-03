@@ -125,7 +125,7 @@ const AddTaskModal = ({ isOpen, onClose }) => {
                             level === "high"
                               ? "green"
                               : level === "medium"
-                              ? "blue"
+                              ? "[#0225FF]"
                               : "cta"
                           } text-white`
                         : "bg-gray-200 text-gray-700"

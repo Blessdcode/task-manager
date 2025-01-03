@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useGetUserInfo } from "../hooks/get-user-info";
 import { useTaskContext } from "../context/task.Context";
 import styles from "../styles";
-import {spider} from '../assets'
+import { spider } from "../assets";
 
 const Account = () => {
   const { name, _id, username, email, role, photo, bio, isVerified } =
@@ -11,22 +11,20 @@ const Account = () => {
 
   // Calculate task stats
   const totalTasks = tasks.length;
-  const completedTasks = tasks.filter((task) => task.taskStatus === "completed").length;
-  const inProgressTasks = tasks.filter((task) => task.taskStatus === "in progress").length;
-  const notStartedTasks = tasks.filter((task) => task.taskStatus === "not started").length;
+  const completedTasks = tasks.filter(
+    (task) => task.taskStatus === "completed"
+  ).length;
+  const inProgressTasks = tasks.filter(
+    (task) => task.taskStatus === "in progress"
+  ).length;
+  const notStartedTasks = tasks.filter(
+    (task) => task.taskStatus === "not started"
+  ).length;
 
-  const getInitials = (name) => {
-    return name
-      ? name
-          .split(" ")
-          .map((n) => n[0].toUpperCase())
-          .join("")
-          .slice(0, 1)
-      : "";
-  };
+  const splitName = username ? username.split("") : "Guest";
+  const initials = `${splitName[0]}${splitName[1]}`.toUpperCase();
 
-  const initials = getInitials(name );
-
+  
   return (
     <motion.div
       className="flex-1 p-4 mt-10 h-[50vh]"
@@ -43,17 +41,10 @@ const Account = () => {
       <div className="flex flex-col md:flex-row gap-6 mt-6">
         {/* Profile Info */}
         <div className="flex flex-col items-center bg-white shadow-lg p-6 rounded-lg w-full md:w-1/3">
-          {photo ? (
-            <img
-              src={spider}
-              alt={`${name || username}'s profile`}
-              className="w-24 h-24 rounded-full object-cover"
-            />
-          ) : (
-            <div className="w-24 h-24 bg-gray-300 rounded-full flex items-center justify-center text-xl font-bold text-black bg-blue-500">
-              {initials}
-            </div>
-          )}
+          <div
+            className={`${styles.flexCenter} w-24 h-24 rounded-full object-cover bg-cta object-center text-white ${styles.heading1} `}>
+            {initials}
+          </div>
           <h2 className="mt-4 text-xl font-semibold">{name || username}</h2>
           <p className="text-gray-600">{email}</p>
           <p className="text-gray-500 text-sm mt-2">{username || "User"}</p>
