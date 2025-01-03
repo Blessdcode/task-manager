@@ -49,7 +49,7 @@ export const UserContextProvider = ({ children }) => {
   const registerUser = async (data) => {
     setLoading(true);
     try {
-      const res = await axiosInstance.post(ServerApi.register.url, data); 
+      const res = await axiosInstance.post(ServerApi.register.url, data);
     } catch (error) {
       console.error("Error registering user", error);
       toast.error(error.response?.data?.message || "Failed to register user");
@@ -62,7 +62,7 @@ export const UserContextProvider = ({ children }) => {
   const loginUser = async (data) => {
     setLoading(true);
     try {
-      const res = await axiosInstance.post(ServerApi.login.url, data); 
+      const res = await axiosInstance.post(ServerApi.login.url, data);
       await getUser();
     } catch (error) {
       console.error("Error logging in user", error);
@@ -107,13 +107,38 @@ export const UserContextProvider = ({ children }) => {
     try {
       const res = await axiosInstance.get(ServerApi.userStatus.url);
       const loggedIn = !!res.data;
-     
+
       return loggedIn;
     } catch (error) {
       console.error("Error getting user login status", error);
       return false;
     } finally {
       setLoading(false);
+    }
+  };
+
+  // update user details
+  const updateUser = async (data) => {
+    setLoading(true);
+
+    try {
+      const res = await axiosInstance.put(ServerApi.updateUser.url, data);
+
+      // update the user state
+      setCurrentUser((prevState) => {
+        return {
+          ...prevState,
+          ...res.data,
+        };
+      });
+
+      toast.success("User updated successfully");
+
+      setLoading(false);
+    } catch (error) {
+      console.log("Error updating user details", error);
+      setLoading(false);
+      toast.error(error.response.data.message);
     }
   };
 
@@ -135,6 +160,7 @@ export const UserContextProvider = ({ children }) => {
     userStatus,
     loading,
     currentUser,
+    updateUser,
   };
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;

@@ -8,7 +8,7 @@ import Dashboard from "@/pages/dashboard";
 import MyTask from "@/pages/my-task";
 import Setting from "@/pages/settings";
 import VitalTask from "@/pages/vital-task";
-import TaskCategories from "@/pages/task-categories";
+import Account from "@/pages/account";
 
 const router = createBrowserRouter([
   {
@@ -37,8 +37,8 @@ const router = createBrowserRouter([
             element: <VitalTask />,
           },
           {
-            path: "/task-categories",
-            element: <TaskCategories />,
+            path: "/account",
+            element: <Account />,
           },
         ],
       },

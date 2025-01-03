@@ -15,6 +15,10 @@ export const ServerApi = {
     url: "/api/v1/get-user",
     method: "GET",
   },
+  updateUser: {
+    url: "/api/v1/update-user",
+    method: "PUT",
+  },
   userStatus: {
     url: "/api/v1/login-status",
     method: "GET",
@@ -32,7 +36,7 @@ export const ServerApi = {
     method: "Get",
   },
   updateTask: {
-    url: (id) => `/api/v1/task/${id}`, 
+    url: (id) => `/api/v1/task/${id}`,
     method: "PATCH",
   },
   deleteTask: {

@@ -43,13 +43,15 @@ const MyTasks = ({ task }) => {
     _id,
   } = task;
 
+
+
   const getPriorityColor = () => {
     switch (priority) {
       case "high":
         return "bg-red-100 text-red-600";
-      case "medium":
-        return "bg-yellow-100 text-yellow-600";
       case "low":
+        return "bg-yellow-100 text-yellow-600";
+      case "medium":
         return "bg-lightgreen text-green";
       default:
         return "bg-gray-100 text-gray-600";
@@ -106,10 +108,10 @@ const MyTasks = ({ task }) => {
           <span
             className={`text-sm font-semibold capitalize ${
               taskStatus === "completed"
-                ? "text-green-500"
+                ? "text-green"
                 : taskStatus === "in progress"
-                ? "text-blue-500"
-                : "text-gray-500"
+                ? "text-blue"
+                : "text-cta"
             }`}>
             Status: {taskStatus}
           </span>

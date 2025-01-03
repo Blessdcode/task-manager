@@ -74,12 +74,40 @@ export const TaskContextProvider = ({ children }) => {
       const res = await axiosInstance.get(ServerApi.getTasks.url, {
         params: { userId },
       });
-      console.log("Fetched Tasks", res.data.tasks);
 
-      setTasks(res.data.tasks);
+      const fetchedTasks = res.data.tasks;
+
+      console.log("Fetched Tasks", fetchedTasks);
+
+      localStorage.setItem("tasks", JSON.stringify(fetchedTasks));
+
+      setTasks(fetchedTasks);
     } catch (error) {
       console.error("Error fetching tasks", error);
       toast.error(error.response?.data?.message || "Failed to fetch tasks");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const deleteTask = async (taskId) => {
+    setLoading(true);
+    try {
+      await axiosInstance.delete(`${ServerApi.deleteTask.url}/${taskId}`);
+
+      setTasks((prevTasks) => {
+        const updatedTasks = prevTasks.filter((task) => task._id !== taskId);
+
+        // Update localStorage
+        localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+
+        return updatedTasks;
+      });
+
+      toast.success("Task deleted successfully");
+    } catch (error) {
+      console.error("Error deleting task:", error);
+      toast.error(error.response?.data?.message || "Failed to delete task");
     } finally {
       setLoading(false);
     }
@@ -110,19 +138,15 @@ export const TaskContextProvider = ({ children }) => {
     }
   };
 
-  const deleteTask = async (taskId) => {
-    setLoading(true);
-    try {
-      await axiosInstance.delete(`${ServerApi.deleteTask.url}/${taskId}`);
-      setTasks((prevTasks) => prevTasks.filter((task) => task._id !== taskId));
-      toast.success("Task deleted successfully");
-    } catch (error) {
-      console.error("Error deleting task:", error);
-      toast.error(error.response?.data?.message || "Failed to delete task");
-    } finally {
-      setLoading(false);
+  useEffect(() => {
+    const storedTasks = localStorage.getItem("tasks");
+    if (storedTasks) {
+      setTasks(JSON.parse(storedTasks));
+    } else {
+      getTasks();
     }
-  };
+  }, []);
+
   const value = {
     tasks,
     task,

@@ -6,19 +6,29 @@ import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 import styles from "../styles";
+
 const StatusChart = ({ status, tasks, percentage, circleBallStyles }) => {
+  // Normalize the status to lowercase for consistent comparison
+  const normalizedStatus = status.toLowerCase();
+
   // Filter tasks by the given status
-  const statusTasks = tasks.filter((task) => task.status === status);
+  const statusTasks = tasks.filter(
+    (task) => task.taskStatus.toLowerCase() === normalizedStatus
+  );
 
   // Calculate the percentage for the given status
   const totalTasks = tasks.length;
 
+  // Define the colors for each status
   const statusColor = {
-    Completed: "#05A301",
-    "In Progress": "#0225FF",
-    "Not Started": "#F24E1E",
+    completed: "#05A301",
+    "in progress": "#0225FF",
+    "not started": "#F24E1E",
   };
-  const backgroundColor = statusColor[status];
+
+
+  // Fallback color if the status is not defined
+  const backgroundColor = statusColor[normalizedStatus] || "#D3D3D3";
 
   // Chart data
   const data = {
@@ -26,7 +36,7 @@ const StatusChart = ({ status, tasks, percentage, circleBallStyles }) => {
     datasets: [
       {
         data: [statusTasks.length, totalTasks - statusTasks.length],
-        backgroundColor: [backgroundColor, "#D3D3D3"],
+        backgroundColor: [backgroundColor, "#E0E0E0"], 
         borderWidth: 8,
       },
     ],
@@ -49,25 +59,20 @@ const StatusChart = ({ status, tasks, percentage, circleBallStyles }) => {
         },
       },
     },
-    cutout: "70%", // Create a hollow center
+    cutout: "70%", 
   };
 
   return (
     <div className="w-full max-w-sm mx-auto text-center">
       <div className="relative">
-        <Doughnut data={data} options={options} percentage={percentage} />
+        <Doughnut data={data} options={options} />
         <p
-          className={`${styles.heading1} absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  `}>
+          className={`${styles.heading1} absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2`}>
           {percentage}%
         </p>
       </div>
 
-      <div>
-        <div className="flex items-center gap-2 justify-center mt-2">
-          <div className={`${circleBallStyles}`}></div>
-          <h2 className={`${styles.heading2}`}>{status}</h2>
-        </div>
-      </div>
+    
     </div>
   );
 };

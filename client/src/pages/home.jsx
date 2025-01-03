@@ -3,11 +3,13 @@ import { Outlet } from "react-router-dom";
 
 const Home = () => {
   return (
-    <div className=" h-full  flex relative">
-      <div className="md:fixed">
+    <div className="h-screen flex relative">
+      {/* Sidebar */}
+      <div className="block md:fixed md:w-[350px]">
         <SideBar />
       </div>
-      <div className="md:ml-[350px]">
+      {/* Main Content */}
+      <div className="flex-1 md:ml-[350px] overflow-auto w-full">
         <Outlet />
       </div>
     </div>
