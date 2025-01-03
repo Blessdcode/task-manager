@@ -65,7 +65,7 @@ export const TaskContextProvider = ({ children }) => {
   // Get all tasks for the current user
   const getTasks = async () => {
     if (!userId) {
-      toast.error("User ID is required to fetch tasks.");
+      toast.error("Login to create or get tasks.");
       return;
     }
 

@@ -21,14 +21,14 @@ const MyTask = () => {
 
   return (
     <motion.div
-      className="flex-1 p-3 md:px-8 pt-8 "
+      className="flex-1 p-3 md:px-8 mt-10 "
       initial={{ opacity: 0, y: 100 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -100 }}
       transition={{ duration: 0.3 }}>
       <h3 className="text-2xl font-bold"> My Task</h3>
       <div className="max-w-12 h-1 bg-cta mb-8"></div>
-      <div className="grid  md:grid-cols-3 grid-cols-1 gap-4 overflow-y-scroll overflow-hidden h-[80vh]">
+      <div className="grid  md:grid-cols-3 grid-cols-1 gap-4">
         {tasks.length > 0 ? (
           tasks.map((task) => <MyTasks key={task.id} task={task} />)
         ) : (

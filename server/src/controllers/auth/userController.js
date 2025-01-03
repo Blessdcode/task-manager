@@ -162,7 +162,7 @@ export const verifyEmail = asyncHandler(async (req, res, next) => {
   const user = await User.findById(req.user._id);
 
   if (!user) {
-    return next(new ErrorResponse("No user found!", 400));
+      return res.status(400).json({ message: "User is already verified" });
   }
 
   if (user.isVerified) {

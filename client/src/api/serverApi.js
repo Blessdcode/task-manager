@@ -23,6 +23,10 @@ export const ServerApi = {
     url: "/api/v1/login-status",
     method: "GET",
   },
+  verifyEmail: {
+    url: "/api/v1/verify-email",
+    method: "POST",
+  },
   createTasks: {
     url: "/api/v1/task/create",
     method: "Post",

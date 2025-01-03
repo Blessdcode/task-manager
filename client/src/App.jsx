@@ -37,8 +37,7 @@ const App = () => {
 
   return (
     <div className="">
-      <Navigation />
-      {/* <Home/> */}
+      {/* <Navigation /> */}
       <Outlet />
       <Toaster />
     </div>

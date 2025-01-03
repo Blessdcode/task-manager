@@ -64,6 +64,7 @@ export const UserContextProvider = ({ children }) => {
     try {
       const res = await axiosInstance.post(ServerApi.login.url, data);
       await getUser();
+      console.log(res, "user");
     } catch (error) {
       console.error("Error logging in user", error);
       toast.error(error.response?.data?.message || "Failed to log in user");
@@ -79,6 +80,7 @@ export const UserContextProvider = ({ children }) => {
       await axiosInstance.post(ServerApi.logout.url); // Ensure POST method
       setCurrentUser(null);
       toast.success("User logged out successfully");
+     localStorage.removeItem("tasks");
     } catch (error) {
       console.error("Error logging out user", error);
       toast.error(error.response?.data?.message || "Failed to log out");
@@ -111,6 +113,7 @@ export const UserContextProvider = ({ children }) => {
       return loggedIn;
     } catch (error) {
       console.error("Error getting user login status", error);
+      toast.error(error.response.data.message);
       return false;
     } finally {
       setLoading(false);
@@ -142,6 +145,31 @@ export const UserContextProvider = ({ children }) => {
     }
   };
 
+  // Verify Email
+  const verifyEmail = async () => {
+    if (!currentUser) {
+      toast.error("User is not logged in");
+      return;
+    }
+
+    if (currentUser.isVerified) {
+      toast.error("Email already verified");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await axiosInstance.get(ServerApi.verifyEmail.url);
+      toast.success("Check Your Email, verification Link sent successfully");
+    } catch (error) {
+      console.error("Error getting user login status", error);
+      toast.error(error.response.data.message);
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     const checkLoginAndFetchUser = async () => {
       const isLoggedIn = await userStatus();
@@ -161,6 +189,7 @@ export const UserContextProvider = ({ children }) => {
     loading,
     currentUser,
     updateUser,
+    verifyEmail,
   };
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;

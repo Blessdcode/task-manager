@@ -17,7 +17,8 @@ const initialFormData = {
 };
 const Setting = () => {
   const navigate = useNavigate();
-  const { updateUser } = useUserContext();
+  const { updateUser, verifyEmail } = useUserContext();
+
   const [formData, setFormData] = useState(initialFormData);
   const [errorMessage, setErrorMessage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -45,16 +46,13 @@ const Setting = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     const validationError = validateForm();
     if (validationError) {
       setErrorMessage(validationError);
       return;
     }
-
     setIsLoading(true);
     setErrorMessage(null);
-
     try {
       await updateUser(formData);
 
@@ -67,6 +65,8 @@ const Setting = () => {
     }
   };
 
+ 
+
   return (
     <motion.div
       className="flex-1 p-4 mt-10"
@@ -75,6 +75,8 @@ const Setting = () => {
       exit={{ opacity: 0, y: -100 }}
       transition={{ duration: 0.3 }}>
       <h1 className="text-2xl font-bold">Update your profile</h1>
+      <div className="max-w-20 h-1 bg-cta mb-8"></div>
+
       <form onSubmit={handleSubmit}>
         <div className={`${styles.grid}`}>
           <FormInput
@@ -112,18 +114,20 @@ const Setting = () => {
             required
           />
         </div>
-        <Button
-          type="submit"
-          disabled={isLoading}
-          className={`py-2 px-4 bg-pink text-white font-semibold rounded-md transition my-4 ${
-            isLoading ? "opacity-50 cursor-not-allowed" : ""
-          }`}>
-          {isLoading ? "Updating setting..." : "Update Setting"}
-        </Button>
+          <Button
+            type="submit"
+            variant="danger"
+            disabled={isLoading}
+            className={`py-2 px-4 bg-pink text-white font-semibold rounded-md transition my-4 ${
+              isLoading ? "opacity-50 cursor-not-allowed" : ""
+            }`}>
+            {isLoading ? "Updating setting..." : "Update Setting"}
+          </Button>
         {errorMessage && (
           <div className="text-red-600 text-sm">{errorMessage}</div>
         )}
       </form>
+     
     </motion.div>
   );
 };

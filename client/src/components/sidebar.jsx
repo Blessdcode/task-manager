@@ -19,7 +19,7 @@ import { spider } from "@/assets";
 import styles from "../styles";
 
 const Sidebar = () => {
-  const { username } = useGetUserInfo();
+  const { username,name } = useGetUserInfo();
   const { logoutUser, currentUser } = useUserContext();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
@@ -68,11 +68,13 @@ const Sidebar = () => {
       {/* Desktop Sidebar */}
       <div className="bg-black p-3 text-white h-screen hidden md:block relative">
         <div
-          className={`${styles.flexCenter}  bg-cta object-center text-white ${styles.heading1} w-28 h-28  rounded-full absolute top-[28px] left-1/2 transform -translate-x-1/2 -translate-y-1/2`}>
+          className={`${styles.flexCenter}  bg-cta object-center text-white ${styles.heading1} w-28 h-28  rounded-full absolute top-[70px] left-1/2 transform -translate-x-1/2 -translate-y-1/2`}>
           {initials}
         </div>
-        <div className="mt-20 space-y-6">
-          <p className="text-center">{currentUser?.email || "Guest"}</p>
+        <div className="mt-20 space-y-7">
+          <p className="text-center mt-[8rem] ">
+            {currentUser?.email || "Guest"}
+          </p>
           {navItems.map(renderNavLink)}
           <div
             className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink mx-3 my-3 rounded-md"
@@ -86,7 +88,7 @@ const Sidebar = () => {
       </div>
 
       {/* Mobile Sidebar */}
-      <div className="flex md:hidden items-center justify-between p-2 m-3 bg-black text-white rounded-xl absolute">
+      <div className="flex md:hidden items-center justify-between p-2 m-3 bg-black text-white rounded-xl absolute top-28">
         <FaBars
           size={20}
           className="cursor-pointer animate-pulse"

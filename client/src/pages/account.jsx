@@ -1,13 +1,30 @@
 import { motion } from "framer-motion";
 import { useGetUserInfo } from "../hooks/get-user-info";
 import { useTaskContext } from "../context/task.Context";
+import { useUserContext } from "../context/userContext";
 import styles from "../styles";
 import { spider } from "../assets";
+import { MdVerified } from "../utils/icons";
+import Button from "../components/button";
+import { useState } from "react";
 
 const Account = () => {
   const { name, _id, username, email, role, photo, bio, isVerified } =
     useGetUserInfo();
   const { tasks } = useTaskContext();
+  const { verifyEmail } = useUserContext();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleVerifyEmail = async () => {
+    setIsLoading(true);
+    try {
+      await verifyEmail();
+    } catch (error) {
+      console.log("Error verifying email", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   // Calculate task stats
   const totalTasks = tasks.length;
@@ -24,7 +41,6 @@ const Account = () => {
   const splitName = username ? username.split("") : "Guest";
   const initials = `${splitName[0]}${splitName[1]}`.toUpperCase();
 
-  
   return (
     <motion.div
       className="flex-1 p-4 mt-10 h-[50vh]"
@@ -32,10 +48,14 @@ const Account = () => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -100 }}
       transition={{ duration: 0.3 }}>
+      <h1 className="text-2xl font-bold">Welcome to your Account</h1>
+      <div className="max-w-20 h-1 bg-cta mb-8"></div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Welcome to your Account</h1>
         {isVerified && (
-          <span className="text-green-500 font-semibold">Verified</span>
+          <span className="text-green font-semibold flex items-center text-lg">
+            {" "}
+            <MdVerified /> Verified
+          </span>
         )}
       </div>
       <div className="flex flex-col md:flex-row gap-6 mt-6">
@@ -80,6 +100,15 @@ const Account = () => {
           </div>
         </div>
       </div>
+      <Button
+        type="submit"
+        onClick={handleVerifyEmail}
+        disabled={isLoading}
+        className={`py-2 px-4 bg-green text-white  font-semibold rounded-md transition my-4 ${
+          isLoading ? "opacity-50 cursor-not-allowed" : ""
+        }`}>
+        {isLoading ? "Verifying account..." : "Verify Account"}
+      </Button>
     </motion.div>
   );
 };

@@ -2,7 +2,7 @@ import { MdEmail, MdLockOutline } from "react-icons/md";
 import { IoMdLock, IoMdLogOut } from "react-icons/io";
 import { FaUserPen } from "react-icons/fa6";
 import { IoIosNotificationsOutline } from "react-icons/io";
-import { MdDashboard, MdOutlinePriorityHigh } from "react-icons/md";
+import { MdDashboard, MdOutlinePriorityHigh, MdVerified } from "react-icons/md";
 import { BiTask } from "react-icons/bi";
 import {
   IoCalendarClearOutline,
@@ -32,6 +32,7 @@ export {
   IoIosNotificationsOutline,
   FaSearch,
   FaHome,
+  MdVerified ,
   FaTasks,
   FaSignOutAlt,
   FaBars,
