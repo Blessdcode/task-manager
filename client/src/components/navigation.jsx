@@ -8,11 +8,12 @@ import {
 import { newDate, newDay } from "@/utils/date.moment";
 import AddTaskModal from "@/model/addTask.model";
 import styles from "../styles";
+import Notification from "./notification";
 
 const Navigation = () => {
   const [searchInput, setSearchInput] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isSticky, setIsSticky] = useState(false);
+  const [isNotify, setIsNotify] = useState(false);
 
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -22,31 +23,16 @@ const Navigation = () => {
     setIsModalOpen(false);
   };
   const handleSearch = () => {
-    console.log("Search input:", searchInput);
+    // console.log("Search input:", searchInput);
     localStorage.setItem("searchInput", JSON.stringify(searchInput));
   };
- useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop =
-        window.pageYOffset || document.documentElement.scrollTop;
-      if (scrollTop > 100) {
-        setIsSticky(true);
-      } else {
-        setIsSticky(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
+  const handleNotify = () => {
+    setIsNotify(!isNotify);
+  };
 
   return (
-    <div>
-      <div className="bg-[#F8F8F8] flex flex-col md:flex-row pb-4 items-center gap-2  shadow-md ">
+    <div >
+      <div className="bg-[#F8F8F8] flex flex-col md:flex-row pb-4 items-center gap-2  shadow-md relative">
         <AddTaskModal
           isOpen={isModalOpen}
           onClose={handleCloseModal}
@@ -76,7 +62,7 @@ const Navigation = () => {
             </button>
           </div>
           {/* CTA */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" onClick={handleNotify}>
             <IoIosNotificationsOutline
               size={32}
               aria-label="Notifications"
@@ -144,6 +130,11 @@ const Navigation = () => {
             </button>
           </div>
         </div>
+        {isNotify && (
+          <div className="absolute right-[18rem] top-20">
+            <Notification />
+          </div>
+        )}
       </div>
     </div>
   );

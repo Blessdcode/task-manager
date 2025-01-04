@@ -11,7 +11,7 @@ const AllStatusCharts = () => {
     getTasks(); 
   }, []);
 
-  console.log(tasks, "Fetched Tasks");
+  // console.log(tasks, "Fetched Tasks");
 
   // Extract unique statuses dynamically from tasks
   const taskStatuses = [...new Set(tasks.map((task) => task.taskStatus))];

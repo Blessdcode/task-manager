@@ -13,8 +13,6 @@ export const TaskContextProvider = ({ children }) => {
   const [task, setTask] = useState({});
   const [loading, setLoading] = useState(false);
 
-  console.log(tasks, "tasks");
-  console.log(task, "task");
   // Create a new task
   const createTask = async (task) => {
     if (!userId) {
@@ -28,7 +26,6 @@ export const TaskContextProvider = ({ children }) => {
         ...task,
         userId,
       }); // Pass userId in the request payload
-      console.log("Task created", res.data);
 
       // Update state safely
       setTasks((prevTasks) => [...prevTasks, res.data]);
@@ -51,7 +48,6 @@ export const TaskContextProvider = ({ children }) => {
     setLoading(true);
     try {
       const res = await axiosInstance.get(`${ServerApi.getTask.url}/${taskId}`);
-      console.log(res.data, "Fetched Task");
       setTask(res.data.tasks);
       return res.data;
     } catch (error) {
@@ -77,7 +73,7 @@ export const TaskContextProvider = ({ children }) => {
 
       const fetchedTasks = res.data.tasks;
 
-      console.log("Fetched Tasks", fetchedTasks);
+      // console.log("Fetched Tasks", fetchedTasks);
 
       localStorage.setItem("tasks", JSON.stringify(fetchedTasks));
 
@@ -131,7 +127,7 @@ export const TaskContextProvider = ({ children }) => {
       setTasks(newTasks);
       toast.success("Task updated successfully");
     } catch (error) {
-      console.error("Error updating task:", error);
+      // console.error("Error updating task:", error);
       toast.error(error.response?.data?.message || "Failed to update task");
     } finally {
       setLoading(false);

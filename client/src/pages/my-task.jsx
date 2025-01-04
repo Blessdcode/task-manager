@@ -18,6 +18,9 @@ const MyTask = () => {
   }, []);
 
   if (loading) return <p>Loading task details...</p>;
+  const visibleTasks = tasks
+    .slice()
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   return (
     <motion.div
@@ -29,8 +32,8 @@ const MyTask = () => {
       <h3 className="text-2xl font-bold"> My Task</h3>
       <div className="max-w-12 h-1 bg-cta mb-8"></div>
       <div className="grid  md:grid-cols-3 grid-cols-1 gap-4">
-        {tasks.length > 0 ? (
-          tasks.map((task) => <MyTasks key={task.id} task={task} />)
+        {visibleTasks.length > 0 ? (
+          visibleTasks.map((task) => <MyTasks key={task.id} task={task} />)
         ) : (
           <p>No tasks added</p>
         )}

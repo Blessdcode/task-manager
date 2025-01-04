@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-
 import { motion } from "framer-motion";
 import { useTaskContext } from "../context/task.Context";
+import VitalTasks from "../layout/vitaltask";
+import styles from "../styles";
 
 const VitalTask = () => {
   const { getTasks, tasks } = useTaskContext();
@@ -10,12 +11,9 @@ const VitalTask = () => {
     getTasks();
   }, []);
 
-  console.log(tasks, "Fetched Tasks");
+  const vitaltasks = tasks.filter((task) => task.priority === "high");
 
-  // Extract unique statuses dynamically from tasks
-  const priority = [...new Set(tasks.map((task) => task.priority.low))];
-
-  console.log(priority, "Task Statuses");
+  // console.log(vitaltasks, "Task Statuses");
 
   return (
     <motion.div
@@ -25,6 +23,15 @@ const VitalTask = () => {
       exit={{ opacity: 0, y: -100 }}
       transition={{ duration: 0.3 }}>
       <h1 className="text-2xl font-bold">Welcome to your Vital task</h1>
+      <div className="max-w-16 h-1 bg-cta mb-8"></div>
+
+      <div className={`${styles.grid}`}>
+        {vitaltasks.length > 0 ? (
+          vitaltasks.map((task) => <VitalTasks key={task._id} task={task} />)
+        ) : (
+          <p>No tasks added</p>
+        )}
+      </div>
     </motion.div>
   );
 };

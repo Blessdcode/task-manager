@@ -68,8 +68,8 @@ const EditTaskModel = ({ isOpen, onClose, task }) => {
     try {
       await updateTask({ _id, ...formData });
       setFormData(initialFormData);
-      console.log("updated task", task);
-      console.log("updated task", formData);
+      // console.log("updated task", task);
+      // console.log("updated task", formData);
       onClose();
     } catch (error) {
       console.error("Error creating task:", error.message);

@@ -89,8 +89,9 @@ const MyTasks = ({ task }) => {
         </p>
 
         <div className="flex items-center justify-between text-sm text-gray-500">
-          <p>
-            <strong>Created:</strong> {formatTime(createdAt)}
+          <p >
+            <strong>Created:</strong> {formatTime(createdAt)} <br/>
+            <strong>Updated:</strong> {formatTime(updatedAt)}
           </p>
           <p>
             <strong>Due:</strong> {formatTime(dueDate)}
@@ -125,7 +126,7 @@ const MyTasks = ({ task }) => {
             type="button"
             variant="danger"
             onClick={() => handleDelete(_id)}
-            className="text-red-600 px-4 py-2 w-full rounded mb-2 bg-red-50 hover:bg-red-100">
+            className="text-red-600 px-4 py-2 w-full rounded mb-2">
             Delete
           </Button>
           <Button

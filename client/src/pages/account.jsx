@@ -100,7 +100,7 @@ const Account = () => {
           </div>
         </div>
       </div>
-      <Button
+      {/* <Button
         type="submit"
         onClick={handleVerifyEmail}
         disabled={isLoading}
@@ -108,7 +108,7 @@ const Account = () => {
           isLoading ? "opacity-50 cursor-not-allowed" : ""
         }`}>
         {isLoading ? "Verifying account..." : "Verify Account"}
-      </Button>
+      </Button> */}
     </motion.div>
   );
 };

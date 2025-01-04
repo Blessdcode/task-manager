@@ -64,7 +64,9 @@ export const UserContextProvider = ({ children }) => {
     try {
       const res = await axiosInstance.post(ServerApi.login.url, data);
       await getUser();
-      console.log(res, "user");
+      toast.success("User logged in successfully");
+      localStorage.setItem("user", JSON.stringify(res.data));
+      // console.log(res, "user");
     } catch (error) {
       console.error("Error logging in user", error);
       toast.error(error.response?.data?.message || "Failed to log in user");
@@ -77,10 +79,12 @@ export const UserContextProvider = ({ children }) => {
   const logoutUser = async () => {
     setLoading(true);
     try {
-      await axiosInstance.post(ServerApi.logout.url); // Ensure POST method
+      await axiosInstance.post(ServerApi.logout.url);
       setCurrentUser(null);
+
       toast.success("User logged out successfully");
-     localStorage.removeItem("tasks");
+      localStorage.removeItem("tasks");
+      localStorage.removeItem("user");
     } catch (error) {
       console.error("Error logging out user", error);
       toast.error(error.response?.data?.message || "Failed to log out");
@@ -139,7 +143,7 @@ export const UserContextProvider = ({ children }) => {
 
       setLoading(false);
     } catch (error) {
-      console.log("Error updating user details", error);
+      // console.log("Error updating user details", error);
       setLoading(false);
       toast.error(error.response.data.message);
     }
@@ -179,6 +183,12 @@ export const UserContextProvider = ({ children }) => {
     };
     checkLoginAndFetchUser();
   }, []);
+
+  useEffect(() => {
+    if (currentUser) {
+      localStorage.setItem("user", JSON.stringify(currentUser));
+    }
+  }, [currentUser]);
 
   const value = {
     registerUser,
