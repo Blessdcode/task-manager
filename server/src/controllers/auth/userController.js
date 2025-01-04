@@ -18,7 +18,7 @@ export const registerUser = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Please provide all fields", 400));
   }
 
-  if (password.length < 6) {
+  if (password.length < 4) {
     return next(
       new ErrorResponse("Password must be at least 6 characters", 400)
     );
@@ -85,7 +85,7 @@ export const loginUser = asyncHandler(async (req, res, next) => {
   const isMatch = await bcrypt.compare(password, userExists.password);
 
   if (!isMatch) {
-    return next(new ErrorResponse("Incorrect password", 400));
+    return res.status(400).json({ message: "incorrect password" });
   }
 
   // generate token with user id
@@ -162,7 +162,7 @@ export const verifyEmail = asyncHandler(async (req, res, next) => {
   const user = await User.findById(req.user._id);
 
   if (!user) {
-      return res.status(400).json({ message: "User is already verified" });
+    return res.status(400).json({ message: "User is already verified" });
   }
 
   if (user.isVerified) {
@@ -293,11 +293,37 @@ export const updateUser = asyncHandler(async (req, res, next) => {
     if (!name || !username || !email || !bio) {
       return next(new ErrorResponse("Please provide all fields"), 400);
     }
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      return next(new ErrorResponse("Please provide all fields", 400));
+    }
+
+    if (newPassword.length < 4) {
+      return next(
+        new ErrorResponse("Password must be at least 6 characters", 400)
+      );
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+
+    if (!isMatch) {
+      return next(new ErrorResponse("Invalid credentials", 400));
+    }
+    if (currentPassword == newPassword) {
+      return next(
+        new ErrorResponse(
+          "New password cannot be the same with old password",
+          400
+        )
+      );
+    }
 
     user.name = name;
     user.email = email;
     user.username = username;
     user.bio = bio;
+    user.password = newPassword;
     await user.save();
     res.status(200).json(user);
   } catch (error) {

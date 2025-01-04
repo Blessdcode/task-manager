@@ -17,7 +17,7 @@ const initialFormData = {
 
 const LoginForm = () => {
   const navigate = useNavigate();
-  const { loginUser } = useUserContext();
+  const { loginUser, currentUser } = useUserContext();
   const [isLoading, setIsLoading] = useState(false);
 
   const [formData, setFormData] = useState(initialFormData);
@@ -43,10 +43,14 @@ const LoginForm = () => {
       toast.success("User logged in successfully");
 
       setFormData(initialFormData);
-      navigate("/");
+      if (currentUser) {
+        navigate("/");
+      } else {
+        setErrorMessage("Invalid email or password");
+      }
     } catch (error) {
       console.error("Registration failed:", error);
-      setErrorMessage(error.response?.data?.message || "Registration failed");
+        (error.message || "Registration failed");
     } finally {
       setIsLoading(false);
     }
@@ -60,7 +64,7 @@ const LoginForm = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 2 }}
+        transition={{ duration: 0.3 }}
         className={`${styles.boxWidth} flex items-center justify-between md:flex-row flex-col p-2`}>
         <div className="h-[450px] md:h-[850px]">
           <img src={loginBg} alt="bg" className="h-full" />

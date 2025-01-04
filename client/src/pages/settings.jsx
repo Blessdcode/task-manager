@@ -1,7 +1,14 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FaUser, FaEnvelope } from "react-icons/fa";
+import {
+  FaUser,
+  FaEnvelope,
+  FaLock,
+  FaCheck,
+  FaEye,
+  FaEyeSlash,
+} from "react-icons/fa";
 import { toast } from "react-toastify";
 import { useUserContext } from "../context/userContext";
 
@@ -13,16 +20,19 @@ const initialFormData = {
   name: "",
   username: "",
   email: "",
+  currentPassword: "",
+  newPassword: "",
   bio: "",
 };
 const Setting = () => {
   const navigate = useNavigate();
   const { updateUser, verifyEmail } = useUserContext();
-
   const [formData, setFormData] = useState(initialFormData);
   const [errorMessage, setErrorMessage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const { name, username, email, bio } = formData;
+  const { name, username, email, currentPassword, newPassword, bio } = formData;
+  const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -32,8 +42,11 @@ const Setting = () => {
     }));
   };
 
-  const handleLogin = () => {
-    navigate("/login");
+  const handleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
+  const handleShowNewPassword = () => {
+    setShowNewPassword(!showNewPassword);
   };
 
   const validateForm = () => {
@@ -64,8 +77,6 @@ const Setting = () => {
       setIsLoading(false);
     }
   };
-
- 
 
   return (
     <motion.div
@@ -104,6 +115,51 @@ const Setting = () => {
             onChange={handleChange}
             required
           />
+          <div className="relative">
+            {showPassword ? (
+              <FaEyeSlash
+                className="absolute bottom-[35%] right-4 cursor-pointer"
+                onClick={handleShowPassword}
+              />
+            ) : (
+              <FaEye
+                className="absolute bottom-[35%] right-4 cursor-pointer"
+                onClick={handleShowPassword}
+              />
+            )}
+
+            <FormInput
+              icon={FaLock}
+              name="currentPassword"
+              type={`${showPassword ? "text" : "password"}`}
+              placeholder="Enter old password"
+              value={currentPassword}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div className="relative">
+            {showNewPassword ? (
+              <FaEyeSlash
+                className="absolute top-[35%] md:top-[18%] right-4 cursor-pointer"
+                onClick={handleShowNewPassword}
+              />
+            ) : (
+              <FaEye
+                className="absolute top-[35%] md:top-[18%] right-4 cursor-pointer"
+                onClick={handleShowNewPassword}
+              />
+            )}
+            <FormInput
+              icon={FaCheck}
+              name="newPassword"
+              type={`${showNewPassword ? "text" : "password"}`}
+              placeholder="Enter new password"
+              value={newPassword}
+              onChange={handleChange}
+              required
+            />
+          </div>
           <FormInput
             name="bio"
             component="textarea"
@@ -114,20 +170,19 @@ const Setting = () => {
             required
           />
         </div>
-          <Button
-            type="submit"
-            variant="danger"
-            disabled={isLoading}
-            className={`py-2 px-4 bg-pink text-white font-semibold rounded-md transition my-4 ${
-              isLoading ? "opacity-50 cursor-not-allowed" : ""
-            }`}>
-            {isLoading ? "Updating setting..." : "Update Setting"}
-          </Button>
+        <Button
+          type="submit"
+          variant="danger"
+          disabled={isLoading}
+          className={`py-2 px-4 bg-pink text-white font-semibold rounded-md transition my-4 ${
+            isLoading ? "opacity-50 cursor-not-allowed" : ""
+          }`}>
+          {isLoading ? "Updating setting..." : "Update Setting"}
+        </Button>
         {errorMessage && (
           <div className="text-red-600 text-sm">{errorMessage}</div>
         )}
       </form>
-     
     </motion.div>
   );
 };

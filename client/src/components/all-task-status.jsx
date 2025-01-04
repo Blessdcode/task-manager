@@ -8,7 +8,7 @@ const AllStatusCharts = () => {
   const { getTasks, tasks } = useTaskContext();
 
   useEffect(() => {
-    getTasks(); // Fetch tasks on component mount
+    getTasks(); 
   }, []);
 
   console.log(tasks, "Fetched Tasks");
@@ -29,7 +29,7 @@ const AllStatusCharts = () => {
     completed: "w-4 h-4 rounded-full bg-[#05A301]",
     "in progress": "w-4 h-4 rounded-full bg-[#0225FF]",
     "not started": "w-4 h-4 rounded-full bg-[#F24E1E]",
-    default: "w-4 h-4 rounded-full bg-gray-400", // Fallback for undefined statuses
+    default: "w-4 h-4 rounded-full bg-gray-400", 
   };
 
   return (

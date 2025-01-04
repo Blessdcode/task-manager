@@ -91,7 +91,7 @@ const RegisterForm = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 2 }}
+        transition={{ duration: 0.3 }}
         className={`${styles.boxWidth} flex items-center justify-between md:flex-row flex-col p-2`}>
         <div className="h-[450px] md:h-[850px]">
           <img src={signBg} alt="bg" className="h-full" />

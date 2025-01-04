@@ -1,4 +1,5 @@
 import { MdEmail, MdLockOutline } from "react-icons/md";
+import { AiFillEye,AiFillEyeInvisible  } from "react-icons/ai";
 import { IoMdLock, IoMdLogOut } from "react-icons/io";
 import { FaUserPen } from "react-icons/fa6";
 import { IoIosNotificationsOutline } from "react-icons/io";
@@ -8,6 +9,8 @@ import {
   IoCalendarClearOutline,
   IoCloseSharp,
   IoSettingsSharp,
+  IoEyeSharp ,
+  IoEyeOffSharp 
 } from "react-icons/io5";
 import {
   FaUser,
@@ -18,7 +21,8 @@ import {
   FaSignOutAlt,
   FaBars,
   FaPlus,
-  
+  FaEye,
+  FaEyeSlash,
 } from "react-icons/fa";
 
 export {
@@ -32,7 +36,7 @@ export {
   IoIosNotificationsOutline,
   FaSearch,
   FaHome,
-  MdVerified ,
+  MdVerified,
   FaTasks,
   FaSignOutAlt,
   FaBars,
@@ -43,4 +47,6 @@ export {
   MdOutlinePriorityHigh,
   IoMdLogOut,
   FaPlus,
+  FaEye ,
+  FaEyeSlash  ,
 };
