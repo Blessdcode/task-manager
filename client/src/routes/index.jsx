@@ -23,43 +23,23 @@ const router = createBrowserRouter([
         children: [
           {
             path: "/dashboard",
-            element: (
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            ),
+            element: <Dashboard />,
           },
           {
             path: "/my-task",
-            element: (
-              <ProtectedRoute>
-                <MyTask />
-              </ProtectedRoute>
-            ),
+            element: <MyTask />,
           },
           {
             path: "/settings",
-            element: (
-              <ProtectedRoute>
-                <Setting />
-              </ProtectedRoute>
-            ),
+            element: <Setting />,
           },
           {
             path: "/vital-tasks",
-            element: (
-              <ProtectedRoute>
-                <VitalTask />
-              </ProtectedRoute>
-            ),
+            element: <VitalTask />,
           },
           {
             path: "/account",
-            element: (
-              <ProtectedRoute>
-                <Account />
-              </ProtectedRoute>
-            ),
+            element: <Account />,
           },
         ],
       },

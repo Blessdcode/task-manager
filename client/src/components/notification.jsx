@@ -12,7 +12,7 @@ const Notification = () => {
       const dueSoonTasks = tasks.filter((task) => {
         const dueDate = new Date(task.dueDate);
         return (
-          dueDate >= now && (dueDate - now) / (1000 * 60 * 60 * 24) <= 1 // Due within 1 day
+          dueDate >= now && (dueDate - now) / (1000 * 60 * 60 * 24) <= 1 
         );
       });
       setDueTasks(dueSoonTasks);
@@ -22,7 +22,7 @@ const Notification = () => {
   }, [tasks]);
 
   return (
-    <div className="bg-white rounded-lg p-6 w-full md:max-w-[360px] mx-auto shadow-lg">
+    <div className="bg-white rounded-lg p-6 w-full md:max-w-[560px] mx-auto shadow-lg">
       <h2 className="text-lg font-bold mb-4">Notifications</h2>
       {dueTasks.length > 0 ? (
         <ul className="space-y-2">

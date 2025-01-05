@@ -97,6 +97,7 @@ const Navigation = () => {
             <div className="flex items-center gap-2">
               <IoIosNotificationsOutline
                 size={26}
+                onClick={handleNotify}
                 aria-label="Notifications"
                 className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
               />
@@ -130,12 +131,12 @@ const Navigation = () => {
             </button>
           </div>
         </div>
+      </div>
         {isNotify && (
-          <div className="absolute right-[18rem] top-20">
+          <div className="fixed w-full mx-auto z-10">
             <Notification />
           </div>
         )}
-      </div>
     </div>
   );
 };
