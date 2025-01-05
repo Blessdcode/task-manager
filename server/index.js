@@ -14,7 +14,7 @@ const port = process.env.PORT || 8080;
 const app = express();
 
 const corsOptions = {
-  origin: "http://localhost:5173", // Frontend origin
+  origin: "https://task-manager-ten-eta.vercel.app/" || "http://localhost:5173",
   credentials: true, // Allow credentials (cookies, authorization headers)
 };
 
