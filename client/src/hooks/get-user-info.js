@@ -14,7 +14,6 @@ export const useGetUserInfo = () => {
     }
   }, []);
 
-  // console.log("User Info:", user);
 
   return { name, _id, username, email, role, photo, bio, isVerified,user };
 };
