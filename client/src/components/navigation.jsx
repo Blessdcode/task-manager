@@ -31,7 +31,7 @@ const Navigation = () => {
   };
 
   return (
-    <div >
+    <div>
       <div className="bg-[#F8F8F8] flex flex-col md:flex-row pb-4 items-center gap-2  shadow-md relative">
         <AddTaskModal
           isOpen={isModalOpen}
@@ -62,9 +62,10 @@ const Navigation = () => {
             </button>
           </div>
           {/* CTA */}
-          <div className="flex items-center gap-2" onClick={handleNotify}>
+          <div className="flex items-center gap-2">
             <IoIosNotificationsOutline
               size={32}
+              onClick={handleNotify}
               aria-label="Notifications"
               className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
             />
@@ -132,11 +133,11 @@ const Navigation = () => {
           </div>
         </div>
       </div>
-        {isNotify && (
-          <div className="fixed w-full mx-auto z-10">
-            <Notification />
-          </div>
-        )}
+      {isNotify && (
+        <div className="fixed w-full mx-auto z-10">
+          <Notification />
+        </div>
+      )}
     </div>
   );
 };

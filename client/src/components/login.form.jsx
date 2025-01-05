@@ -4,7 +4,11 @@ import { motion } from "framer-motion";
 import { toast } from "react-toastify";
 
 import { useUserContext } from "../context/userContext";
-
+import {
+  FaLock,
+  FaEye,
+  FaEyeSlash,
+} from "react-icons/fa";
 import FormInput from "./form.input";
 import styles from "../styles";
 import { loginBg, bg } from "../assets/index";
@@ -19,7 +23,7 @@ const LoginForm = () => {
   const navigate = useNavigate();
   const { loginUser, currentUser } = useUserContext();
   const [isLoading, setIsLoading] = useState(false);
-
+const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
   const { email, password } = formData;
   const [errorMessage, setErrorMessage] = useState(null);
@@ -32,6 +36,10 @@ const LoginForm = () => {
   const HandelLogin = () => {
     navigate("/register");
   };
+
+   const handleShowPassword = () => {
+     setShowPassword(!showPassword);
+   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -76,19 +84,35 @@ const LoginForm = () => {
               name="email"
               type="email"
               placeholder="Enter email"
-              value={formData.email}
+              value={email}
               onChange={handleChange}
               required
             />
-            <FormInput
-              name="password"
-              type="password"
-              placeholder="Enter password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-            <p>Forget Password</p>
+            <div className="relative">
+              {showPassword ? (
+                <FaEyeSlash
+                  className="absolute bottom-[35%] right-4 cursor-pointer"
+                  onClick={handleShowPassword}
+                />
+              ) : (
+                <FaEye
+                  className="absolute bottom-[35%] right-4 cursor-pointer"
+                  onClick={handleShowPassword}
+                />
+              )}
+
+              <FormInput
+                icon={FaLock}
+                name="password"
+                type={`${showPassword ? "text" : "password"}`}
+                placeholder="Enter password"
+                value={password}
+                onChange={handleChange}
+                required
+              />
+            </div>
+            
+            {/* <p>Forget Password</p> */}
             <Button
               type="submit"
               disabled={isLoading}

@@ -41,7 +41,7 @@ const Sidebar = () => {
 
   const navItems = [
     { path: "/dashboard", label: "Dashboard", icon: MdDashboard },
-    { path: "/vital-tasks", label: "Vital Task", icon: MdOutlinePriorityHigh },
+    { path: "/vital-tasks", label: "Pending Task", icon: MdOutlinePriorityHigh },
     { path: "/my-task", label: "My Task", icon: BiTask },
     { path: "/account", label: "Account", icon: FaUser },
     { path: "/settings", label: "Settings", icon: IoSettingsSharp },

@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FaUser, FaEnvelope, FaLock, FaCheck } from "react-icons/fa";
+import {
+  FaUser,
+  FaEnvelope,
+  FaLock,
+  FaCheck,
+  FaEye,
+  FaEyeSlash,
+} from "react-icons/fa";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
 import { useUserContext } from "../context/userContext";
@@ -21,10 +28,12 @@ const initialFormData = {
 
 const RegisterForm = () => {
   const navigate = useNavigate();
-  const { registerUser } = useUserContext(); 
+  const { registerUser } = useUserContext();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
   const [errorMessage, setErrorMessage] = useState(null);
-  const [isLoading, setIsLoading] = useState(false); 
+  const [isLoading, setIsLoading] = useState(false);
   const { name, username, email, password, confirmPassword, termsAccepted } =
     formData;
 
@@ -38,6 +47,13 @@ const RegisterForm = () => {
 
   const handleLogin = () => {
     navigate("/login");
+  };
+
+  const handleShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
+  const handleShowNewPassword = () => {
+    setShowNewPassword(!showNewPassword);
   };
 
   const validateForm = () => {
@@ -69,16 +85,16 @@ const RegisterForm = () => {
     setErrorMessage(null);
 
     try {
-      await registerUser(formData); 
+      await registerUser(formData);
       toast.success("User registered successfully");
 
-      setFormData(initialFormData); 
-      navigate("/login"); 
+      setFormData(initialFormData);
+      navigate("/login");
     } catch (error) {
       console.error("Registration failed:", error);
       setErrorMessage(error.response?.data?.message || "Registration failed");
     } finally {
-      setIsLoading(false); 
+      setIsLoading(false);
     }
   };
 
@@ -124,24 +140,54 @@ const RegisterForm = () => {
               onChange={handleChange}
               required
             />
-            <FormInput
-              icon={FaLock}
-              name="password"
-              type="password"
-              placeholder="Enter password"
-              value={password}
-              onChange={handleChange}
-              required
-            />
-            <FormInput
-              icon={FaCheck}
-              name="confirmPassword"
-              type="password"
-              placeholder="Confirm password"
-              value={confirmPassword}
-              onChange={handleChange}
-              required
-            />
+
+            <div className="relative">
+              {showPassword ? (
+                <FaEyeSlash
+                  className="absolute bottom-[35%] right-4 cursor-pointer"
+                  onClick={handleShowPassword}
+                />
+              ) : (
+                <FaEye
+                  className="absolute bottom-[35%] right-4 cursor-pointer"
+                  onClick={handleShowPassword}
+                />
+              )}
+
+              <FormInput
+                icon={FaLock}
+                name="password"
+                type={`${showPassword ? "text" : "password"}`}
+                placeholder="Enter password"
+                value={password}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="relative">
+              {showNewPassword ? (
+                <FaEyeSlash
+                  className="absolute top-[35%] right-4 cursor-pointer"
+                  onClick={handleShowNewPassword}
+                />
+              ) : (
+                <FaEye
+                  className="absolute top-[35%]  right-4 cursor-pointer"
+                  onClick={handleShowNewPassword}
+                />
+              )}
+              <FormInput
+                icon={FaCheck}
+                name="confirmPassword"
+                type={`${showNewPassword ? "text" : "password"}`}
+                placeholder="Confirm password"
+                value={confirmPassword}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
             <div className="flex items-center my-2">
               <input
                 type="checkbox"
@@ -155,7 +201,7 @@ const RegisterForm = () => {
             </div>
             <Button
               type="submit"
-              disabled={isLoading} 
+              disabled={isLoading}
               className={`py-2 px-4 bg-pink text-white font-semibold rounded-md transition my-4 ${
                 isLoading ? "opacity-50 cursor-not-allowed" : ""
               }`}>

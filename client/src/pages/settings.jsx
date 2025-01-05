@@ -141,7 +141,7 @@ const Setting = () => {
           <div className="relative">
             {showNewPassword ? (
               <FaEyeSlash
-                className="absolute top-[35%] md:top-[18%] right-4 cursor-pointer"
+                className="absolute top-[35%] md:top-[20%] right-4 cursor-pointer"
                 onClick={handleShowNewPassword}
               />
             ) : (
