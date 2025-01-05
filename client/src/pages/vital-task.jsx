@@ -30,7 +30,7 @@ const VitalTask = () => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -100 }}
       transition={{ duration: 0.3 }}>
-      <h1 className="text-2xl font-bold">Welcome to your Vital task</h1>
+      <h1 className="text-2xl font-bold">Pending tasks</h1>
       <div className="max-w-16 h-1 bg-cta mb-8"></div>
 
       <div className={`${styles.grid}`}>
