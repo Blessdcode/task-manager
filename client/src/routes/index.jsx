@@ -1,5 +1,4 @@
 import { createBrowserRouter } from "react-router-dom";
-// import { lazy, Suspense } from 'react'
 import App from "../App";
 import Home from "@/pages/home";
 import RegisterForm from "@/components/register.form";
@@ -15,7 +14,6 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-    // errorElement:
     children: [
       {
         path: "/",
