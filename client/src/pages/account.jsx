@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { motion } from "framer-motion";
 import { useGetUserInfo } from "../hooks/get-user-info";
 import { useTaskContext } from "../context/task.Context";

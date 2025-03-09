@@ -11,6 +11,7 @@ const ProtectedRoute = ({ children }) => {
     const verifyUser = async () => {
       const isLoggedIn = await userStatus();
       if (isLoggedIn) {
+         await new Promise((resolve) => setTimeout(resolve, 500));
         await getUser(); // Fetch user data if logged in
       }
       setIsLoading(false); // Allow rendering after status check

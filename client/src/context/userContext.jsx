@@ -64,6 +64,8 @@ export const UserContextProvider = ({ children }) => {
     setLoading(true);
     try {
       const res = await axiosInstance.post(ServerApi.login.url, data);
+      await new Promise((resolve) => setTimeout(resolve, 500));
+
       await getUser();
       toast.success("User logged in successfully");
       localStorage.setItem("user", JSON.stringify(res.data));
