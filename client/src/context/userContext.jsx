@@ -101,7 +101,9 @@ export const UserContextProvider = ({ children }) => {
     setLoading(true);
     try {
       const res = await axiosInstance.get(ServerApi.getUser.url);
+      if (res?.data) {
       setCurrentUser(res.data);
+    }
     } catch (error) {
       console.error("Error fetching user data", error);
       toast.error(error.response?.data?.message || "Failed to fetch user");
@@ -115,9 +117,7 @@ export const UserContextProvider = ({ children }) => {
     setLoading(true);
     try {
       const res = await axiosInstance.get(ServerApi.userStatus.url);
-      const loggedIn = !!res.data;
-
-      return loggedIn;
+      return !!res?.data;
     } catch (error) {
       console.error("Error getting user login status", error);
       toast.error(error.response.data.message);
@@ -177,16 +177,19 @@ export const UserContextProvider = ({ children }) => {
     }
   };
 
-  useEffect(() => {
-    const checkLoginAndFetchUser = async () => {
-      const isLoggedIn = await userStatus();
-      if (isLoggedIn) {
-        await getUser();
-      }
-    };
-    checkLoginAndFetchUser();
-  }, []);
+useEffect(() => {
+  let isMounted = true;
 
+  const checkLoginAndFetchUser = async () => {
+    const isLoggedIn = await userStatus();
+    if (isLoggedIn && isMounted) {
+      await getUser();
+    }
+  };
+  checkLoginAndFetchUser();
+
+  return () => { isMounted = false; };
+}, []);
   useEffect(() => {
     if (currentUser) {
       localStorage.setItem("user", JSON.stringify(currentUser));

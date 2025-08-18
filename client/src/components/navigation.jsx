@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useState, useEffect } from "react";
 import {
   IoCalendarClearOutline,
@@ -57,7 +58,7 @@ const Navigation = () => {
             </div>
             <button
               onClick={handleSearch}
-              className="bg-pink text-white shadow-md rounded-tr-lg rounded-br-lg p-3">
+              className="p-3 text-white rounded-tr-lg rounded-br-lg shadow-md bg-pink">
               <FaSearch size={22} />
             </button>
           </div>
@@ -67,50 +68,50 @@ const Navigation = () => {
               size={32}
               onClick={handleNotify}
               aria-label="Notifications"
-              className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+              className="p-1 text-white rounded-md cursor-pointer bg-pink hover:bg-pinkDark hover:shadow-md"
             />
             <IoCalendarClearOutline
               size={32}
               aria-label="Calendar"
-              className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+              className="p-1 text-white rounded-md cursor-pointer bg-pink hover:bg-pinkDark hover:shadow-md"
             />
             <FaPlus
               size={32}
               aria-label="Add Task"
-              className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+              className="p-1 text-white rounded-md cursor-pointer bg-pink hover:bg-pinkDark hover:shadow-md"
               onClick={handleOpenModal}
             />
           </div>
 
           {/* event */}
-          <div className="flex items-center flex-col">
+          <div className="flex flex-col items-center">
             <div className="font-bold">{newDay}</div>
             <div className="ml-3">{newDate}</div>
           </div>
         </div>
 
         {/* Mobile Navigation */}
-        <div className="md:hidden flex flex-col items-start justify-start w-full pt-3 px-3 gap-4">
+        <div className="flex flex-col items-start justify-start w-full gap-4 px-3 pt-3 md:hidden">
           <div className={`${styles.flexBetween} w-full`}>
             <h1 className={`${styles.heading1}`}>
-              <span className="text-pink">Dash</span>board
+                <span className="text-pink">Tasks</span>man
             </h1>
             <div className="flex items-center gap-2">
               <IoIosNotificationsOutline
                 size={26}
                 onClick={handleNotify}
                 aria-label="Notifications"
-                className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+                className="p-1 text-white rounded-md cursor-pointer bg-pink hover:bg-pinkDark hover:shadow-md"
               />
               <IoCalendarClearOutline
                 size={26}
                 aria-label="Calendar"
-                className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+                className="p-1 text-white rounded-md cursor-pointer bg-pink hover:bg-pinkDark hover:shadow-md"
               />
               <FaPlus
                 size={26}
                 aria-label="Add Task"
-                className="bg-pink text-white rounded-md p-1 hover:bg-pinkDark hover:shadow-md cursor-pointer"
+                className="p-1 text-white rounded-md cursor-pointer bg-pink hover:bg-pinkDark hover:shadow-md"
                 onClick={handleOpenModal}
               />
             </div>
@@ -127,14 +128,14 @@ const Navigation = () => {
             </div>
             <button
               onClick={handleSearch}
-              className="bg-pink text-white shadow-md rounded-tr-lg rounded-br-lg p-3">
+              className="p-3 text-white rounded-tr-lg rounded-br-lg shadow-md bg-pink">
               <FaSearch size={16} />
             </button>
           </div>
         </div>
       </div>
       {isNotify && (
-        <div className="fixed w-full mx-auto z-10">
+        <div className="fixed z-10 w-full mx-auto">
           <Notification />
         </div>
       )}

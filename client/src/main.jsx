@@ -10,12 +10,12 @@ import { TaskContextProvider } from "./context/task.Context";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <Provider store={store}>
       <UserContextProvider>
+    <Provider store={store}>
         <TaskContextProvider>
           <RouterProvider router={router} />
         </TaskContextProvider>
-      </UserContextProvider>
     </Provider>
+      </UserContextProvider>
   </StrictMode>
 );

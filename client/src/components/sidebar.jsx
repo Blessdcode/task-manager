@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
@@ -52,7 +53,7 @@ const Sidebar = () => {
     <NavLink
       key={path}
       to={path}
-      className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink mx-3 my-3 rounded-md"
+      className="flex items-center gap-4 px-4 py-2 mx-3 my-3 rounded-md cursor-pointer hover:bg-pink-700 hover:bg-white hover:text-pink"
       onClick={isOpen ? toggleSidebar : null}>
       <Icon size={20} />
       <span className={`transition-all duration-300 ${styles.heading2}`}>
@@ -67,7 +68,7 @@ const Sidebar = () => {
   return (
     <div className="relative z-10">
       {/* Desktop Sidebar */}
-      <div className="bg-black p-3 text-white h-screen hidden md:block relative">
+      <div className="relative hidden h-screen p-3 text-white bg-black md:block">
         <div
           className={`${styles.flexCenter}  bg-cta object-center text-white ${styles.heading1} w-28 h-28  rounded-full absolute top-[70px] left-1/2 transform -translate-x-1/2 -translate-y-1/2`}>
           {initials}
@@ -78,7 +79,7 @@ const Sidebar = () => {
           </p>
           {navItems.map(renderNavLink)}
           <div
-            className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink mx-3 my-3 rounded-md"
+            className="flex items-center gap-4 px-4 py-2 mx-3 my-3 rounded-md cursor-pointer hover:bg-pink-700 hover:bg-white hover:text-pink"
             onClick={currentUser ? handleLogout : handleLogin}>
             <IoMdLogOut size={20} />
             <span className={`transition-all duration-300 ${styles.heading2}`}>
@@ -89,7 +90,7 @@ const Sidebar = () => {
       </div>
 
       {/* Mobile Sidebar */}
-      <div className="flex md:hidden items-center justify-between p-2 m-3 bg-black text-white rounded-xl absolute top-28">
+      <div className="absolute flex items-center justify-between p-2 m-3 text-white bg-black md:hidden rounded-xl top-28">
         <FaBars
           size={20}
           className="cursor-pointer animate-pulse"
@@ -97,16 +98,16 @@ const Sidebar = () => {
         />
       </div>
       {isOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex">
-          <div className="bg-black text-white h-full w-64 p-4 absolute top-0 left-0">
+        <div className="fixed inset-0 z-50 flex bg-black bg-opacity-50">
+          <div className="absolute top-0 left-0 w-64 h-full p-4 text-white bg-black">
             <IoCloseSharp
               size={34}
-              className="cursor-pointer mb-4 animate-pulse"
+              className="mb-4 cursor-pointer animate-pulse"
               onClick={toggleSidebar}
             />
             <div className="space-y-6">{navItems.map(renderNavLink)}</div>
             <div
-              className="flex items-center gap-4 px-4 py-2 hover:bg-pink-700 cursor-pointer hover:bg-white hover:text-pink mx-3 my-3 rounded-md"
+              className="flex items-center gap-4 px-4 py-2 mx-3 my-3 rounded-md cursor-pointer hover:bg-pink-700 hover:bg-white hover:text-pink"
               onClick={handleLogout}>
               <IoMdLogOut size={20} />
               <span
