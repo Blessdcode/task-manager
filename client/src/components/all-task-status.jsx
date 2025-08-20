@@ -30,7 +30,6 @@ const AllStatusCharts = () => {
     return acc;
   }, {});
 
-  // Enhanced status configurations with gradients and animations
   const statusConfigs = {
     "completed": {
       gradient: "from-emerald-500 to-green-500",
@@ -99,7 +98,7 @@ const AllStatusCharts = () => {
       <div className="grid grid-cols-2 gap-4 mb-6">
         <div className="p-4 border border-purple-100 bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl">
           <div className="text-center">
-            <div className="text-3xl font-bold text-transparent bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text">
+            <div className="text-3xl font-bold text-transparent bg-gradient-to-r from-notStarted to-pink bg-clip-text">
               {totalTasks}
             </div>
             <div className="text-sm font-medium text-gray-600">Total Tasks</div>
@@ -107,7 +106,7 @@ const AllStatusCharts = () => {
         </div>
         <div className="p-4 border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl">
           <div className="text-center">
-            <div className="text-3xl font-bold text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">
+            <div className="text-3xl font-bold text-transparent bg-gradient-to-r from-blue to-indigo-600 bg-clip-text">
               {taskStatuses.length}
             </div>
             <div className="text-sm font-medium text-gray-600">Categories</div>
