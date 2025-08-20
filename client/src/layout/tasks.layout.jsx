@@ -79,11 +79,11 @@ const TasksLayout = ({ task }) => {
   const getStatusConfig = (status) => {
     switch (status) {
       case "completed":
-        return { color: "text-emerald-600", bg: "bg-emerald-50" };
+        return { color: "text-white", bg: "bg-[#04a201]" };
       case "in progress":
-        return { color: "text-blue-600", bg: "bg-blue-50" };
+        return { color: "text-white", bg: "bg-[#0022ff]" };
       case "not started":
-        return { color: "text-orange-600", bg: "bg-orange-50" };
+        return { color: "text-white", bg: "bg-[#f24e1e]" };
       default:
         return { color: "text-gray-600", bg: "bg-gray-50" };
     }

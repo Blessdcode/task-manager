@@ -136,13 +136,11 @@ const Dashboard = () => {
         </motion.div>
         
         {/* Enhanced Task Status */}
-        <motion.div 
+        <div 
           className="w-full lg:w-1/3 xl:w-1/2"
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}>
+          >
           <TasksStatus />
-        </motion.div>
+        </div>
       </div>
 
       {/* Custom Styles for Scrollbar */}
@@ -157,12 +155,12 @@ const Dashboard = () => {
         }
         
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: linear-gradient(to bottom, #ec4899, #8b5cf6);
+          background: linear-gradient(to bottom, #F24E1E, #FF6767);
           border-radius: 10px;
         }
         
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: linear-gradient(to bottom, #db2777, #7c3aed);
+          background: linear-gradient(to bottom, #FF6767, #F24E1E);
         }
         
         .animate-shimmer {

@@ -28,7 +28,7 @@ const StatusChart = ({ status, tasks, percentage, circleBallStyles }) => {
 
 
   // Fallback color if the status is not defined
-  const backgroundColor = statusColor[normalizedStatus] || "#D3D3D3";
+  const backgroundColor = statusColor[normalizedStatus] || "#0225FF";
 
   // Chart data
   const data = {
