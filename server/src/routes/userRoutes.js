@@ -20,11 +20,12 @@ import {
   adminMiddleware,
   creatorMiddleware,
 } from "../middleware/authMiddleware.js";
+import { loginLimiter } from "../middleware/rateLimiter.js";
 
 const router = express.Router();
 
 router.post("/register", registerUser);
-router.post("/login", loginUser);
+router.post("/login", loginLimiter, loginUser);
 router.post("/logout", logoutUser);
 router.get("/get-user", protect, getUser);
 router.get("/login-status", protect, userLoginStatus);

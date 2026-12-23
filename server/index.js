@@ -2,10 +2,13 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import fs from "node:fs";
 
 import connect from "./src/db/connect-mongodb.js";
 import errorHandler from "./src/helpers/errorhandler.js";
+import originCheck from "./src/middleware/originCheck.js";
+import tasksRoutes from "./src/routes/tasksRoutes.js";
+import uploadRoutes from "./src/routes/uploadRoutes.js";
+import userRoutes from "./src/routes/userRoutes.js";
 
 dotenv.config();
 
@@ -13,29 +16,27 @@ const port = process.env.PORT || 8080;
 
 const app = express();
 
+// Number of reverse proxies in front of the app (e.g. 1 on most hosts), so the
+// login rate limiter sees the real client IP. Leave unset when there is none.
+if (process.env.TRUST_PROXY) {
+  app.set("trust proxy", Number(process.env.TRUST_PROXY));
+}
+
 const corsOptions = {
   origin: process.env.FRONTEND_URL,
   credentials: true, // Allow credentials (cookies, authorization headers)
 };
 
 app.use(cors(corsOptions));
+app.use(originCheck);
 app.use(express.json());
 app.use(cookieParser());
-app.use(express.urlencoded({ extended: true }));
-app.use(errorHandler);
 
-const routeFiles = fs.readdirSync("./src/routes");
+app.use("/api/v1", tasksRoutes);
+app.use("/api/v1", uploadRoutes);
+app.use("/api/v1", userRoutes);
 
-routeFiles.forEach((file) => {
-  import(`./src/routes/${file}`)
-    .then((route) => {
-      app.use("/api/v1", route.default);
-    })
-    .catch((err) => {
-      console.log("failed to load route file", err);
-    });
-});
-
+// Must stay after the routes
 app.use(errorHandler);
 
 const server = async () => {

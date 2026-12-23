@@ -8,7 +8,6 @@ import generateToken from "../../helpers/generateToken.js";
 import bcrypt from "bcryptjs";
 import Token from "../../model/token.js";
 import sendEmail from "../../helpers/sendEmail.js";
-import { error } from "node:console";
 
 // register users
 export const registerUser = asyncHandler(async (req, res, next) => {
@@ -18,7 +17,11 @@ export const registerUser = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("Please provide all fields", 400));
   }
 
-  if (password.length < 4) {
+  if (typeof email !== "string" || typeof password !== "string") {
+    return next(new ErrorResponse("Invalid email or password format", 400));
+  }
+
+  if (password.length < 6) {
     return next(
       new ErrorResponse("Password must be at least 6 characters", 400)
     );
@@ -43,7 +46,7 @@ export const registerUser = asyncHandler(async (req, res, next) => {
     httpOnly: true,
     maxAge: 30 * 24 * 60 * 60 * 1000,
     sameSite: "none",
-    secure: false,
+    secure: true,
   });
 
   if (user) {
@@ -71,21 +74,23 @@ export const loginUser = asyncHandler(async (req, res, next) => {
     return next(new ErrorResponse("All fields are required", 400));
   }
 
-  // Find user and include password in query
-  const userExists = await User.findOne({ email });
-
-  if (!userExists) {
-    return next(new ErrorResponse("User not found, sign up!", 404));
+  // Reject objects such as { "$ne": null } before they reach the query
+  if (typeof email !== "string" || typeof password !== "string") {
+    return next(new ErrorResponse("Invalid email or password format", 400));
   }
 
-  if (typeof password !== "string" || typeof userExists.password !== "string") {
-    return next(new ErrorResponse("Invalid password format", 400));
+  // Find user and include password in query
+  const userExists = await User.findOne({ email }).select("+password");
+
+  // Same response as a wrong password, so emails can't be probed
+  if (!userExists) {
+    return next(new ErrorResponse("Invalid email or password", 401));
   }
 
   const isMatch = await bcrypt.compare(password, userExists.password);
 
   if (!isMatch) {
-    return res.status(400).json({ message: "incorrect password" });
+    return next(new ErrorResponse("Invalid email or password", 401));
   }
 
   // generate token with user id
@@ -112,7 +117,6 @@ export const loginUser = asyncHandler(async (req, res, next) => {
       photo,
       bio,
       isVerified,
-      token,
     });
   } else {
     res.status(400).json({ message: "Invalid email or password" });
@@ -226,7 +230,10 @@ export const verifyUser = asyncHandler(async (req, res, next) => {
   }
 
   const user = await User.findById(userToken.userId);
-  console.log(user, "Users");
+
+  if (!user) {
+    return next(new ErrorResponse("No user found!", 400));
+  }
 
   if (user.isVerified) {
     return next(new ErrorResponse("Email already verified", 400));
@@ -234,12 +241,13 @@ export const verifyUser = asyncHandler(async (req, res, next) => {
 
   user.isVerified = true;
   await user.save();
+  await userToken.deleteOne();
 
   res.status(200).json({ message: "Email verified successfully!" });
 });
 
 export const updatePassword = asyncHandler(async (req, res, next) => {
-  const user = await User.findById(req.user._id);
+  const user = await User.findById(req.user._id).select("+password");
 
   if (!user) {
     return next(new ErrorResponse("No user found!", 400));
@@ -249,6 +257,10 @@ export const updatePassword = asyncHandler(async (req, res, next) => {
 
   if (!currentPassword || !newPassword) {
     return next(new ErrorResponse("Please provide all fields", 400));
+  }
+
+  if (typeof currentPassword !== "string" || typeof newPassword !== "string") {
+    return next(new ErrorResponse("Invalid password format", 400));
   }
 
   if (newPassword.length < 6) {
@@ -281,25 +293,28 @@ export const updatePassword = asyncHandler(async (req, res, next) => {
 });
 
 export const updateUser = asyncHandler(async (req, res, next) => {
-  try {
-    const user = await User.findById(req.user._id);
+  const user = await User.findById(req.user._id).select("+password");
 
-    if (!user) {
-      return next(new ErrorResponse("No user found!", 400));
+  if (!user) {
+    return next(new ErrorResponse("No user found!", 400));
+  }
+
+  const { name, email, bio, username, currentPassword, newPassword } = req.body;
+
+  if (!name || !username || !email || !bio) {
+    return next(new ErrorResponse("Please provide all fields", 400));
+  }
+
+  // Changing the password is optional
+  if (newPassword) {
+    if (
+      typeof currentPassword !== "string" ||
+      typeof newPassword !== "string"
+    ) {
+      return next(new ErrorResponse("Current password is required", 400));
     }
 
-    const { name, email, bio, username } = req.body;
-
-    if (!name || !username || !email || !bio) {
-      return next(new ErrorResponse("Please provide all fields"), 400);
-    }
-    const { currentPassword, newPassword } = req.body;
-
-    if (!currentPassword || !newPassword) {
-      return next(new ErrorResponse("Please provide all fields", 400));
-    }
-
-    if (newPassword.length < 4) {
+    if (newPassword.length < 6) {
       return next(
         new ErrorResponse("Password must be at least 6 characters", 400)
       );
@@ -310,7 +325,8 @@ export const updateUser = asyncHandler(async (req, res, next) => {
     if (!isMatch) {
       return next(new ErrorResponse("Invalid credentials", 400));
     }
-    if (currentPassword == newPassword) {
+
+    if (currentPassword === newPassword) {
       return next(
         new ErrorResponse(
           "New password cannot be the same with old password",
@@ -319,15 +335,27 @@ export const updateUser = asyncHandler(async (req, res, next) => {
       );
     }
 
-    user.name = name;
-    user.email = email;
-    user.username = username;
-    user.bio = bio;
     user.password = newPassword;
-    await user.save();
-    res.status(200).json(user);
-  } catch (error) {
-    console.log(error.message, "Error updating user");
-    return next(new ErrorResponse("Invalid user data", 400));
   }
+
+  user.name = name;
+  user.email = email;
+  user.username = username;
+  user.bio = bio;
+
+  // A new address has to be verified again
+  const emailChanged = user.isModified("email");
+  if (emailChanged) {
+    user.isVerified = false;
+  }
+
+  await user.save();
+
+  if (emailChanged) {
+    // Links sent to the old address must not verify the new one
+    await Token.deleteMany({ userId: user._id });
+  }
+
+  const { password: _password, ...safeUser } = user.toObject();
+  res.status(200).json(safeUser);
 });
