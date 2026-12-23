@@ -1,6 +1,5 @@
 /* eslint-disable no-unused-vars */
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useGetUserInfo } from "../hooks/get-user-info";
 import TasksLayout from "@/layout/tasks.layout";
@@ -12,14 +11,7 @@ import { layout } from "../styles";
 
 const Dashboard = () => {
   const { username } = useGetUserInfo();
-  const { getTasks, tasks } = useTaskContext();
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    setLoading(true);
-    getTasks();
-    setLoading(false);
-  }, []);
+  const { loading, tasks } = useTaskContext();
 
   const visibleTasks = tasks
     .slice()
@@ -92,7 +84,7 @@ const Dashboard = () => {
           
           <div className="p-6 border shadow-lg bg-white/60 backdrop-blur-sm rounded-3xl border-white/20">
             <div className="max-h-[70vh] overflow-y-auto space-y-4 custom-scrollbar">
-              {loading ? (
+              {loading && tasks.length === 0 ? (
                 // Enhanced Loading State
                 <div className="space-y-4">
                   {[...Array(3)].map((_, index) => (

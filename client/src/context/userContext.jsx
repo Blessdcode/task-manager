@@ -1,59 +1,30 @@
-/* eslint-disable no-unused-vars */
-import {
-  useContext,
-  useState,
-  useEffect,
-  createContext,
-  useReducer,
-} from "react";
+/* eslint-disable react/prop-types */
+/* eslint-disable react-refresh/only-export-components */
+import { useContext, useState, useEffect, createContext } from "react";
 import { toast } from "react-hot-toast";
 import { axiosInstance } from "../lib/axios";
 import { ServerApi } from "../api/serverApi";
-import { createAction } from "../utils/createAction";
+import { getErrorMessage } from "../utils/errorMessage";
 
 const UserContext = createContext({
-  setCurrentUser: () => null,
   currentUser: null,
 });
 
-export const USER_ACTION_TYPES = {
-  SET_CURRENT_USER: "SET_CURRENT_USER",
-};
-
-const userReducer = (state, action) => {
-  const { type, payload } = action;
-  switch (type) {
-    case USER_ACTION_TYPES.SET_CURRENT_USER:
-      return {
-        ...state,
-        currentUser: payload,
-      };
-    default:
-      throw new Error(`Unhandled type ${type} in userReducer`);
-  }
-};
-
-const INITIAL_STATE = {
-  currentUser: null,
-};
-
+// registerUser, loginUser and updateUser throw an Error with a readable message
+// when they fail, so the calling form can show it.
 export const UserContextProvider = ({ children }) => {
-  const [{ currentUser }, dispatch] = useReducer(userReducer, INITIAL_STATE);
-
-  const setCurrentUser = (user) => {
-    dispatch(createAction(USER_ACTION_TYPES.SET_CURRENT_USER, user));
-  };
-
+  const [currentUser, setCurrentUser] = useState(null);
   const [loading, setLoading] = useState(false);
+  // False until the existing session, if any, has been looked up
+  const [authChecked, setAuthChecked] = useState(false);
 
   // Register User
   const registerUser = async (data) => {
     setLoading(true);
     try {
-      const res = await axiosInstance.post(ServerApi.register.url, data);
+      await axiosInstance.post(ServerApi.register.url, data);
     } catch (error) {
-      console.error("Error registering user", error);
-      toast.error(error.response?.data?.message || "Failed to register user");
+      throw new Error(getErrorMessage(error, "Failed to register user"));
     } finally {
       setLoading(false);
     }
@@ -63,16 +34,11 @@ export const UserContextProvider = ({ children }) => {
   const loginUser = async (data) => {
     setLoading(true);
     try {
-      const res = await axiosInstance.post(ServerApi.login.url, data);
-      await new Promise((resolve) => setTimeout(resolve, 500));
-
+      await axiosInstance.post(ServerApi.login.url, data);
+      // Also confirms that the browser accepted the session cookie
       await getUser();
-      toast.success("User logged in successfully");
-      localStorage.setItem("user", JSON.stringify(res.data));
-      // console.log(res, "user");
     } catch (error) {
-      console.error("Error logging in user", error);
-      toast.error(error.response?.data?.message || "Failed to log in user");
+      throw new Error(getErrorMessage(error, "Failed to log in user"));
     } finally {
       setLoading(false);
     }
@@ -84,13 +50,9 @@ export const UserContextProvider = ({ children }) => {
     try {
       await axiosInstance.post(ServerApi.logout.url);
       setCurrentUser(null);
-
       toast.success("User logged out successfully");
-      localStorage.removeItem("tasks");
-      localStorage.removeItem("user");
     } catch (error) {
-      console.error("Error logging out user", error);
-      toast.error(error.response?.data?.message || "Failed to log out");
+      toast.error(getErrorMessage(error, "Failed to log out"));
     } finally {
       setLoading(false);
     }
@@ -98,61 +60,25 @@ export const UserContextProvider = ({ children }) => {
 
   // Get Current User
   const getUser = async () => {
-    setLoading(true);
-    try {
-      const res = await axiosInstance.get(ServerApi.getUser.url);
-      if (res?.data) {
-      setCurrentUser(res.data);
-    }
-    } catch (error) {
-      console.error("Error fetching user data", error);
-      toast.error(error.response?.data?.message || "Failed to fetch user");
-    } finally {
-      setLoading(false);
-    }
+    const res = await axiosInstance.get(ServerApi.getUser.url);
+    setCurrentUser(res.data);
   };
 
-  // Check User Status
-  const userStatus = async () => {
-    setLoading(true);
-    try {
-      const res = await axiosInstance.get(ServerApi.userStatus.url);
-      return !!res?.data;
-    } catch (error) {
-      console.error("Error getting user login status", error);
-      toast.error(error.response.data.message);
-      return false;
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // update user details
+  // Update user details
   const updateUser = async (data) => {
     setLoading(true);
-
     try {
       const res = await axiosInstance.put(ServerApi.updateUser.url, data);
-
-      // update the user state
-      setCurrentUser((prevState) => {
-        return {
-          ...prevState,
-          ...res.data,
-        };
-      });
-
+      setCurrentUser((prevUser) => ({ ...prevUser, ...res.data }));
       toast.success("User updated successfully");
-
-      setLoading(false);
     } catch (error) {
-      // console.log("Error updating user details", error);
+      throw new Error(getErrorMessage(error, "Failed to update user"));
+    } finally {
       setLoading(false);
-      toast.error(error.response.data.message);
     }
   };
 
-  // Verify Email
+  // Send the verification email
   const verifyEmail = async () => {
     if (!currentUser) {
       toast.error("User is not logged in");
@@ -166,43 +92,44 @@ export const UserContextProvider = ({ children }) => {
 
     setLoading(true);
     try {
-      const res = await axiosInstance.get(ServerApi.verifyEmail.url);
-      toast.success("Check Your Email, verification Link sent successfully");
+      await axiosInstance.post(ServerApi.verifyEmail.url);
+      toast.success("Check your email, verification link sent successfully");
     } catch (error) {
-      console.error("Error getting user login status", error);
-      toast.error(error.response.data.message);
-      return false;
+      toast.error(getErrorMessage(error, "Failed to send verification email"));
     } finally {
       setLoading(false);
     }
   };
 
-useEffect(() => {
-  let isMounted = true;
-
-  const checkLoginAndFetchUser = async () => {
-    const isLoggedIn = await userStatus();
-    if (isLoggedIn && isMounted) {
-      await getUser();
-    }
-  };
-  checkLoginAndFetchUser();
-
-  return () => { isMounted = false; };
-}, []);
+  // Restore the session once, when the app starts
   useEffect(() => {
-    if (currentUser) {
-      localStorage.setItem("user", JSON.stringify(currentUser));
-    }
-  }, [currentUser]);
+    // Earlier versions stored the user (including the token) and tasks here
+    localStorage.removeItem("user");
+    localStorage.removeItem("tasks");
+
+    const restoreSession = async () => {
+      try {
+        await getUser();
+      } catch (error) {
+        // 401 only means that nobody is logged in
+        if (error.response?.status !== 401) {
+          toast.error(getErrorMessage(error, "Could not reach the server"));
+        }
+      } finally {
+        setAuthChecked(true);
+      }
+    };
+
+    restoreSession();
+  }, []);
 
   const value = {
     registerUser,
     loginUser,
     logoutUser,
     getUser,
-    userStatus,
     loading,
+    authChecked,
     currentUser,
     updateUser,
     verifyEmail,

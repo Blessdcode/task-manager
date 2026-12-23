@@ -9,7 +9,7 @@ import {
   FaEyeSlash,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { toast } from "react-toastify";
+import { toast } from "react-hot-toast";
 import { useUserContext } from "../context/userContext";
 
 import FormInput from "./form.input";
@@ -91,8 +91,7 @@ const RegisterForm = () => {
       setFormData(initialFormData);
       navigate("/login");
     } catch (error) {
-      console.error("Registration failed:", error);
-      setErrorMessage(error.response?.data?.message || "Registration failed");
+      setErrorMessage(error.message);
     } finally {
       setIsLoading(false);
     }

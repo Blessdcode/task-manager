@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
-import { useState, useContext } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { toast } from "react-toastify";
+import { toast } from "react-hot-toast";
 
 import { useTaskContext } from "../context/task.Context";
 import FormInput from "@/components/form.input";
@@ -14,6 +14,13 @@ const initialFormData = {
   dueDate: "",
   priority: "",
   image: null,
+};
+
+// Full class names, so Tailwind can find them
+const priorityColors = {
+  high: "bg-green",
+  medium: "bg-blue",
+  low: "bg-cta",
 };
 
 const AddTaskModal = ({ isOpen, onClose }) => {
@@ -61,12 +68,10 @@ const AddTaskModal = ({ isOpen, onClose }) => {
 
     if (!validateForm()) return;
 
-    try {
-      createTask(formData);
+    // Keep the form open when saving fails, so nothing typed is lost
+    if (await createTask(formData)) {
       setFormData(initialFormData);
       onClose();
-    } catch (error) {
-      console.error("Error creating task:", error.message);
     }
   };
 
@@ -121,13 +126,7 @@ const AddTaskModal = ({ isOpen, onClose }) => {
                     htmlFor={`priority-${level}`}
                     className={`cursor-pointer px-4 py-2 border rounded ${
                       priority === level
-                        ? `bg-${
-                            level === "high"
-                              ? "green"
-                              : level === "medium"
-                              ? "[#0225FF]"
-                              : "cta"
-                          } text-white`
+                        ? `${priorityColors[level]} text-white`
                         : "bg-gray-200 text-gray-700"
                     }`}>
                     {level.charAt(0).toUpperCase() + level.slice(1)}

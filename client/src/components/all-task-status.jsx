@@ -1,17 +1,11 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
 import { useTaskContext } from "../context/task.Context";
 
 import StatusChart from "./StatusChart";
 
 const AllStatusCharts = () => {
-  const { getTasks, tasks } = useTaskContext();
-  const [animationDelay, setAnimationDelay] = useState(0);
-
-  useEffect(() => {
-    getTasks(); 
-  }, []);
+  const { tasks } = useTaskContext();
 
   // Extract unique statuses dynamically from tasks
   const taskStatuses = [...new Set(tasks.map((task) => task.taskStatus))];

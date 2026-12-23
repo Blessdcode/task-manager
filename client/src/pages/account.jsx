@@ -4,6 +4,7 @@ import { useGetUserInfo } from "../hooks/get-user-info";
 import { useTaskContext } from "../context/task.Context";
 import { useUserContext } from "../context/userContext";
 import styles from "../styles";
+import { getInitials } from "../utils/helper";
 import { spider } from "../assets";
 import { MdVerified } from "../utils/icons";
 import Button from "../components/button";
@@ -39,8 +40,7 @@ const Account = () => {
     (task) => task.taskStatus === "not started"
   ).length;
 
-  const splitName = username ? username.split("") : "Guest";
-  const initials = `${splitName[0]}${splitName[1]}`.toUpperCase();
+  const initials = getInitials(username);
 
   return (
     <motion.div

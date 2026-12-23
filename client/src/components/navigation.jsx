@@ -1,5 +1,6 @@
 /* eslint-disable no-unused-vars */
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   IoCalendarClearOutline,
   IoIosNotificationsOutline,
@@ -12,6 +13,7 @@ import styles from "../styles";
 import Notification from "./notification";
 
 const Navigation = () => {
+  const navigate = useNavigate();
   const [searchInput, setSearchInput] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isNotify, setIsNotify] = useState(false);
@@ -23,9 +25,12 @@ const Navigation = () => {
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
-  const handleSearch = () => {
-    // console.log("Search input:", searchInput);
-    localStorage.setItem("searchInput", JSON.stringify(searchInput));
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const search = searchInput.trim();
+    navigate(
+      search ? `/my-task?search=${encodeURIComponent(search)}` : "/my-task"
+    );
   };
   const handleNotify = () => {
     setIsNotify(!isNotify);
@@ -46,7 +51,7 @@ const Navigation = () => {
             <span className="text-pink">Tasks</span>man
           </h1>
           {/* search */}
-          <div className="flex flex-1">
+          <form onSubmit={handleSearch} className="flex flex-1">
             <div className="flex-[1.5] border shadow-xl rounded-tl-lg rounded-bl-lg flex items-center gap-2 p-2">
               <input
                 type="text"
@@ -57,11 +62,12 @@ const Navigation = () => {
               />
             </div>
             <button
-              onClick={handleSearch}
+              type="submit"
+              aria-label="Search"
               className="p-3 text-white rounded-tr-lg rounded-br-lg shadow-md bg-pink">
               <FaSearch size={22} />
             </button>
-          </div>
+          </form>
           {/* CTA */}
           <div className="flex items-center gap-2">
             <IoIosNotificationsOutline
@@ -116,7 +122,7 @@ const Navigation = () => {
               />
             </div>
           </div>
-          <div className="flex w-full">
+          <form onSubmit={handleSearch} className="flex w-full">
             <div className="flex-[1.5] border shadow-md rounded-tl-lg rounded-bl-lg flex items-center gap-2 p-2">
               <input
                 type="text"
@@ -127,11 +133,12 @@ const Navigation = () => {
               />
             </div>
             <button
-              onClick={handleSearch}
+              type="submit"
+              aria-label="Search"
               className="p-3 text-white rounded-tr-lg rounded-br-lg shadow-md bg-pink">
               <FaSearch size={16} />
             </button>
-          </div>
+          </form>
         </div>
       </div>
       {isNotify && (
