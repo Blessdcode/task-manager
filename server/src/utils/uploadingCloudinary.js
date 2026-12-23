@@ -3,12 +3,13 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-if (
-  !process.env.CLOUD_NAME ||
-  !process.env.CLOUD_API_KEY ||
-  !process.env.CLOUD_SECRET_KEY
-) {
-  throw new Error("Missing Cloudinary configuration in environment variables");
+const isConfigured =
+  process.env.CLOUD_NAME &&
+  process.env.CLOUD_API_KEY &&
+  process.env.CLOUD_SECRET_KEY;
+
+if (!isConfigured) {
+  console.warn("Missing Cloudinary configuration, image uploads will fail");
 }
 
 cloudinary.config({
@@ -18,6 +19,10 @@ cloudinary.config({
 });
 
 const uploadImageCloudinary = async (image) => {
+  if (!isConfigured) {
+    throw new Error("Image uploads are not configured");
+  }
+
   const buffer = image?.buffer || Buffer.from(await image.arrayBuffer());
 
   return new Promise((resolve, reject) => {
@@ -27,7 +32,6 @@ const uploadImageCloudinary = async (image) => {
           console.error("Error uploading to Cloudinary:", error);
           return reject(error);
         }
-        console.log("Successfully uploaded:", uploadResult);
         resolve(uploadResult);
       })
       .end(buffer);

@@ -25,8 +25,8 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: [true, "Please add a password"],
-      minlength: 4,
-      // select: false,
+      minlength: [6, "Password must be at least 6 characters"],
+      select: false,
     },
 
     bio: {
@@ -53,10 +53,10 @@ const userSchema = new mongoose.Schema(
 );
 
 // hash the password before saving
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
   // check if the password is not modified
   if (!this.isModified("password")) {
-    return next();
+    return;
   }
 
   // hash the password  ==> bcrypt
@@ -66,9 +66,6 @@ userSchema.pre("save", async function (next) {
   const hashedPassword = await bcrypt.hash(this.password, salt);
   // set the password to the hashed password
   this.password = hashedPassword;
-
-  // call the next middleware
-  next();
 });
 
 const User = mongoose.model("User", userSchema);
