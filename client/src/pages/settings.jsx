@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   FaUser,
   FaEnvelope,
@@ -9,7 +8,6 @@ import {
   FaEye,
   FaEyeSlash,
 } from "react-icons/fa";
-import { toast } from "react-toastify";
 import { useUserContext } from "../context/userContext";
 
 import FormInput from "../components/form.input";
@@ -25,8 +23,7 @@ const initialFormData = {
   bio: "",
 };
 const Setting = () => {
-  const navigate = useNavigate();
-  const { updateUser, verifyEmail } = useUserContext();
+  const { updateUser } = useUserContext();
   const [formData, setFormData] = useState(initialFormData);
   const [errorMessage, setErrorMessage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -51,7 +48,13 @@ const Setting = () => {
 
   const validateForm = () => {
     if (!name || !username || !email || !bio) {
-      return "All fields are required.";
+      return "Name, username, email and bio are required.";
+    }
+    if (newPassword && !currentPassword) {
+      return "Enter your old password to set a new one.";
+    }
+    if (newPassword && newPassword.length < 6) {
+      return "Password must be at least 6 characters.";
     }
 
     return null;
@@ -71,8 +74,7 @@ const Setting = () => {
 
       setFormData(initialFormData);
     } catch (error) {
-      console.error("update failed:", error);
-      // setErrorMessage(error.response?.data?.message || "update failed");
+      setErrorMessage(error.message);
     } finally {
       setIsLoading(false);
     }
@@ -132,10 +134,9 @@ const Setting = () => {
               icon={FaLock}
               name="currentPassword"
               type={`${showPassword ? "text" : "password"}`}
-              placeholder="Enter old password"
+              placeholder="Enter old password (only to change it)"
               value={currentPassword}
               onChange={handleChange}
-              required
             />
           </div>
           <div className="relative">
@@ -154,10 +155,9 @@ const Setting = () => {
               icon={FaCheck}
               name="newPassword"
               type={`${showNewPassword ? "text" : "password"}`}
-              placeholder="Enter new password"
+              placeholder="Enter new password (optional)"
               value={newPassword}
               onChange={handleChange}
-              required
             />
           </div>
           <FormInput

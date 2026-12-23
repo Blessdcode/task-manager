@@ -1,25 +1,18 @@
-import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import MyTasks from "@/layout/mytask.layout";
 import { useTaskContext } from "../context/task.Context";
 
-// import styles, {layout} from "../styles";
-import TaskDetails from "@/components/task.details";
-
 const MyTask = () => {
-  const { getTasks, tasks } = useTaskContext();
-  const [loading, setLoading] = useState(false);
+  const { loading, tasks } = useTaskContext();
+  const [searchParams] = useSearchParams();
+  const search = (searchParams.get("search") || "").trim().toLowerCase();
 
-  useEffect(() => {
-    setLoading(true);
-    getTasks();
-    setLoading(false);
-    // console.log(tasks, "taks");
-  }, []);
-
-  if (loading) return <p>Loading task details...</p>;
+  if (loading && tasks.length === 0) return <p>Loading task details...</p>;
   const visibleTasks = tasks
-    .slice()
+    .filter((task) =>
+      `${task.title} ${task.description}`.toLowerCase().includes(search)
+    )
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   return (
@@ -33,11 +26,10 @@ const MyTask = () => {
       <div className="max-w-12 h-1 bg-cta mb-8"></div>
       <div className="grid  md:grid-cols-3 grid-cols-1 gap-4">
         {visibleTasks.length > 0 ? (
-          visibleTasks.map((task) => <MyTasks key={task.id} task={task} />)
+          visibleTasks.map((task) => <MyTasks key={task._id} task={task} />)
         ) : (
-          <p>No tasks added</p>
+          <p>{search ? "No tasks match your search" : "No tasks added"}</p>
         )}
-        {/* <TaskDetails /> */}
       </div>
     </motion.div>
   );

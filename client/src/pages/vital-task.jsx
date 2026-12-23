@@ -1,17 +1,11 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { useTaskContext } from "../context/task.Context";
 import VitalTasks from "../layout/vitaltask";
 import styles from "../styles";
 
 const VitalTask = () => {
-  const { getTasks, tasks } = useTaskContext();
-
-  useEffect(() => {
-    if (tasks.length === 0) {
-      getTasks();
-    }
-  }, [tasks, getTasks]);
+  const { tasks } = useTaskContext();
 
   // const vitaltasks = useMemo(
   //   () => tasks.filter((task) => task.priority === "high"),

@@ -18,6 +18,7 @@ import {
 
 import { spider } from "@/assets";
 import styles from "../styles";
+import { getInitials } from "../utils/helper";
 
 const Sidebar = () => {
   const { username, name } = useGetUserInfo();
@@ -27,14 +28,8 @@ const Sidebar = () => {
 
   const toggleSidebar = () => setIsOpen((prev) => !prev);
 
-  const handleLogout = () => {
-    try {
-      logoutUser();
-      navigate("/");
-    } catch (error) {
-      console.error("Error logging out", error.message);
-    }
-  };
+  // Protected pages redirect to /login once the user is cleared
+  const handleLogout = () => logoutUser();
 
   const handleLogin = () => {
     navigate("/login");
@@ -76,8 +71,7 @@ const Sidebar = () => {
     </NavLink>
   );
 
-  const splitName = username ? username.split("") : "Guest";
-  const initials = `${splitName[0]}${splitName[1]}`.toUpperCase();
+  const initials = getInitials(username);
 
   return (
     <div className="relative z-10">

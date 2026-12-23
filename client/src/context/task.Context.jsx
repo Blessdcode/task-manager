@@ -3,6 +3,7 @@ import { toast } from "react-hot-toast";
 import { axiosInstance } from "../lib/axios";
 import { ServerApi } from "../api/serverApi";
 import { useUserContext } from "./userContext";
+import { getErrorMessage } from "../utils/errorMessage";
 
 const TaskContext = createContext();
 
@@ -13,11 +14,11 @@ export const TaskContextProvider = ({ children }) => {
   const [task, setTask] = useState({});
   const [loading, setLoading] = useState(false);
 
-  // Create a new task
+  // Create a new task. Resolves to true when it was saved.
   const createTask = async (task) => {
     if (!userId) {
       toast.error("Login required to create a task.");
-      return;
+      return false;
     }
 
     setLoading(true);
@@ -30,9 +31,11 @@ export const TaskContextProvider = ({ children }) => {
       // Update state safely
       setTasks((prevTasks) => [...prevTasks, res.data]);
       toast.success("Task created successfully");
+      return true;
     } catch (error) {
       console.error("Error creating task", error);
-      toast.error(error.response?.data?.message || "Failed creating task");
+      toast.error(getErrorMessage(error, "Failed creating task"));
+      return false;
     } finally {
       setLoading(false);
     }
@@ -48,7 +51,7 @@ export const TaskContextProvider = ({ children }) => {
     setLoading(true);
     try {
       const res = await axiosInstance.get(`${ServerApi.getTask.url}/${taskId}`);
-      setTask(res.data.tasks);
+      setTask(res.data);
       return res.data;
     } catch (error) {
       console.error("Error fetching task", error);
@@ -67,17 +70,8 @@ export const TaskContextProvider = ({ children }) => {
 
     setLoading(true);
     try {
-      const res = await axiosInstance.get(ServerApi.getTasks.url, {
-        params: { userId },
-      });
-
-      const fetchedTasks = res.data.tasks;
-
-      // console.log("Fetched Tasks", fetchedTasks);
-
-      localStorage.setItem("tasks", JSON.stringify(fetchedTasks));
-
-      setTasks(fetchedTasks);
+      const res = await axiosInstance.get(ServerApi.getTasks.url);
+      setTasks(res.data.tasks);
     } catch (error) {
       console.error("Error fetching tasks", error);
       toast.error(error.response?.data?.message || "Failed to fetch tasks");
@@ -91,14 +85,7 @@ export const TaskContextProvider = ({ children }) => {
     try {
       await axiosInstance.delete(`${ServerApi.deleteTask.url}/${taskId}`);
 
-      setTasks((prevTasks) => {
-        const updatedTasks = prevTasks.filter((task) => task._id !== taskId);
-
-        // Update localStorage
-        localStorage.setItem("tasks", JSON.stringify(updatedTasks));
-
-        return updatedTasks;
-      });
+      setTasks((prevTasks) => prevTasks.filter((task) => task._id !== taskId));
 
       toast.success("Task deleted successfully");
     } catch (error) {
@@ -109,11 +96,12 @@ export const TaskContextProvider = ({ children }) => {
     }
   };
 
+  // Update a task. Resolves to true when it was saved.
   const updateTask = async (task) => {
     const { _id, ...data } = task;
     if (!_id) {
       toast.error("Task ID is required to update the task.");
-      return;
+      return false;
     }
 
     try {
@@ -121,27 +109,26 @@ export const TaskContextProvider = ({ children }) => {
         ServerApi.updateTask.url(_id),
         data
       );
-      const newTasks = tasks.map((tsk) =>
-        tsk._id === res.data._id ? res.data : tsk
+      setTasks((prevTasks) =>
+        prevTasks.map((tsk) => (tsk._id === res.data._id ? res.data : tsk))
       );
-      setTasks(newTasks);
       toast.success("Task updated successfully");
+      return true;
     } catch (error) {
-      // console.error("Error updating task:", error);
-      toast.error(error.response?.data?.message || "Failed to update task");
-    } finally {
-      setLoading(false);
+      toast.error(getErrorMessage(error, "Failed to update task"));
+      return false;
     }
   };
 
+  // Load the tasks when a user logs in, and drop them on logout so the next
+  // user never sees them
   useEffect(() => {
-    const storedTasks = localStorage.getItem("tasks");
-    if (storedTasks) {
-      setTasks(JSON.parse(storedTasks));
-    } else {
+    setTasks([]);
+    if (userId) {
       getTasks();
     }
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
 
   const value = {
     tasks,

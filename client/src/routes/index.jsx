@@ -8,6 +8,7 @@ import MyTask from "@/pages/my-task";
 import Setting from "@/pages/settings";
 import VitalTask from "@/pages/vital-task";
 import Account from "@/pages/account";
+import VerifyEmail from "@/pages/verify-email";
 import ProtectedRoute from "./protected.route";
 
 const router = createBrowserRouter([
@@ -70,6 +71,10 @@ const router = createBrowserRouter([
   {
     path: "/login",
     element: <LoginForm />,
+  },
+  {
+    path: "/verify-email",
+    element: <VerifyEmail />,
   },
 ]);
 

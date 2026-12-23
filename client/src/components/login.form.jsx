@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { toast } from "react-toastify";
+import { toast } from "react-hot-toast";
 
 import { useUserContext } from "../context/userContext";
 import {
@@ -21,7 +21,7 @@ const initialFormData = {
 
 const LoginForm = () => {
   const navigate = useNavigate();
-  const { loginUser, currentUser } = useUserContext();
+  const { loginUser } = useUserContext();
   const [isLoading, setIsLoading] = useState(false);
 const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
@@ -50,15 +50,9 @@ const [showPassword, setShowPassword] = useState(false);
       await loginUser(formData);
       toast.success("User logged in successfully");
 
-      setFormData(initialFormData);
-      if (currentUser) {
-        navigate("/");
-      } else {
-        setErrorMessage("Invalid email or password");
-      }
+      navigate("/dashboard");
     } catch (error) {
-      console.error("Registration failed:", error);
-        (error.message || "Registration failed");
+      setErrorMessage(error.message);
     } finally {
       setIsLoading(false);
     }

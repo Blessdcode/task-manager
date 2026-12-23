@@ -1,30 +1,16 @@
-import { useEffect, useState } from "react";
+/* eslint-disable react/prop-types */
 import { Navigate } from "react-router-dom";
 import { useUserContext } from "../context/userContext";
 import LoadingSpinner from "../components/loaderSpinner";
 
 const ProtectedRoute = ({ children }) => {
-  const { currentUser, userStatus, getUser } = useUserContext();
-  const [isLoading, setIsLoading] = useState(true);
+  const { currentUser, authChecked } = useUserContext();
 
-  useEffect(() => {
-    const verifyUser = async () => {
-      const isLoggedIn = await userStatus();
-      if (isLoggedIn) {
-         await new Promise((resolve) => setTimeout(resolve, 500));
-        await getUser(); 
-      }
-      setIsLoading(false); 
-    };
-
-    verifyUser();
-  }, [userStatus, getUser]);
-
-  if (isLoading) {
-    return <LoadingSpinner/>
+  if (!authChecked) {
+    return <LoadingSpinner />;
   }
 
-  if (!currentUser || !currentUser._id) {
+  if (!currentUser) {
     return <Navigate to="/login" replace />;
   }
 

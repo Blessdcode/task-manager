@@ -19,12 +19,12 @@ export const ServerApi = {
     url: "/api/v1/update-user",
     method: "PUT",
   },
-  userStatus: {
-    url: "/api/v1/login-status",
-    method: "GET",
-  },
   verifyEmail: {
     url: "/api/v1/verify-email",
+    method: "POST",
+  },
+  verifyUser: {
+    url: (token) => `/api/v1/verify-user/${encodeURIComponent(token)}`,
     method: "POST",
   },
   createTasks: {

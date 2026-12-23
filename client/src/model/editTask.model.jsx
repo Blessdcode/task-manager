@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { toast } from "react-toastify";
+import { toast } from "react-hot-toast";
 
 import { useTaskContext } from "../context/task.Context";
 import FormInput from "@/components/form.input";
@@ -16,17 +16,25 @@ const initialFormData = {
   priority: "",
 };
 
+// Full class names, so Tailwind can find them
+const priorityColors = {
+  high: "bg-green",
+  medium: "bg-blue",
+  low: "bg-cta",
+};
+
 const EditTaskModel = ({ isOpen, onClose, task }) => {
-  const { updateTask, tasks } = useTaskContext();
+  const { updateTask } = useTaskContext();
 
   const [formData, setFormData] = useState(initialFormData);
-  const { _id, title, description, dueDate, priority, taskStatus } = formData;
+  const { title, description, dueDate, priority, taskStatus } = formData;
 
   useEffect(() => {
-    if (task) {
-      setFormData(task);
+    if (isOpen && task) {
+      // Date inputs only accept YYYY-MM-DD
+      setFormData({ ...task, dueDate: task.dueDate?.slice(0, 10) || "" });
     }
-  }, [task]);
+  }, [isOpen, task]);
 
   // Handle form input changes
   const handleChange = (e) => {
@@ -65,14 +73,9 @@ const EditTaskModel = ({ isOpen, onClose, task }) => {
 
     if (!validateForm()) return;
 
-    try {
-      await updateTask({ _id, ...formData });
-      setFormData(initialFormData);
-      // console.log("updated task", task);
-      // console.log("updated task", formData);
+    // Keep the form open when saving fails, so nothing typed is lost
+    if (await updateTask(formData)) {
       onClose();
-    } catch (error) {
-      console.error("Error creating task:", error.message);
     }
   };
 
@@ -127,13 +130,7 @@ const EditTaskModel = ({ isOpen, onClose, task }) => {
                     htmlFor={`priority-${level}`}
                     className={`cursor-pointer px-4 py-2 border rounded ${
                       priority === level
-                        ? `bg-${
-                            level === "high"
-                              ? "green"
-                              : level === "medium"
-                              ? "[#0225FF]"
-                              : "cta"
-                          } text-white`
+                        ? `${priorityColors[level]} text-white`
                         : "bg-gray-200 text-gray-700"
                     }`}>
                     {level.charAt(0).toUpperCase() + level.slice(1)}
@@ -161,10 +158,9 @@ const EditTaskModel = ({ isOpen, onClose, task }) => {
               value={taskStatus}
               onChange={handleChange}
               className="w-full border px-3 py-2 rounded">
-              <option value="">Select Status</option>
               <option value="completed">Completed</option>
               <option value="in progress">In Progress</option>
-              <option value="no started">Not Started</option>
+              <option value="not started">Not Started</option>
             </select>
           </div>
 
